@@ -10,7 +10,7 @@
         tailwind.config = {
             darkMode: 'class',
             theme: {
-                extend: {   
+                extend: {
                     colors: {
                         brand: {
                             50: '#fff1e6',
@@ -32,6 +32,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Identity Services (Đăng nhập Google thật OAuth 2.0) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     
     <style>
         :root {
@@ -761,20 +763,8 @@
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Họ và tên</label>
                                 <input type="text" id="profile-fullname" value="Nguyễn Thị Mai" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Số điện thoại</label>
-                                <input type="text" value="0912345678" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Trường THPT</label>
-                                <input type="text" value="THPT Chu Văn An" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tỉnh / Thành phố</label>
-                                <input type="text" value="Hà Nội" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
-                            </div>
-                            <div class="sm:col-span-2 pt-3">
-                                <button type="submit" class="px-8 py-3.5 rounded-2xl orange-gradient hover:opacity-95 text-white font-bold text-xs orange-glow transition-all">
+                            <div class="sm:col-span-2 flex justify-end pt-2">
+                                <button type="submit" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
                                     Lưu Thay Đổi
                                 </button>
                             </div>
@@ -785,21 +775,20 @@
         </div>
     </main>
 
-    <!-- AUTH MODAL -->
-    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 relative">
+    <!-- AUTH MODAL (Đăng Nhập / Đăng Ký) -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 relative">
             <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                 <i class="fa-solid fa-xmark text-xl"></i>
             </button>
             <div class="text-center space-y-2">
-                <div class="w-12 h-12 rounded-2xl orange-gradient flex items-center justify-center text-white font-heading font-black text-xl orange-glow mx-auto mb-2">
+                <div class="w-12 h-12 rounded-2xl orange-gradient flex items-center justify-center text-white font-heading font-black text-xl mx-auto orange-glow">
                     TKT
                 </div>
-                <h3 class="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Đăng Nhập TKT Study</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Học và thi thử Tin học trực tuyến dễ dàng</p>
+                <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Đăng Nhập / Đăng Ký</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Chọn tài khoản Google để đồng bộ tiến độ học tập</p>
             </div>
-
-            <button onclick="googleLogin()" class="w-full py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 font-bold text-xs text-slate-700 dark:text-slate-200 shadow-sm flex items-center justify-center gap-3 transition-all">
+            <button onclick="openGoogleAccountPicker()" class="w-full py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 font-bold text-xs text-slate-700 dark:text-slate-200 shadow-sm flex items-center justify-center gap-3 transition-all">
                 <svg class="w-5 h-5" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                     <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -808,6 +797,43 @@
                 </svg>
                 Tiếp Tục Bằng Google
             </button>
+        </div>
+    </div>
+
+    <!-- GOOGLE ACCOUNT CHOOSER MODAL (Bảng chọn tài khoản Google để phân biệt nick) -->
+    <div id="google-picker-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 relative">
+            <button onclick="closeGoogleAccountPicker()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white leading-tight">Chọn một tài khoản</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">để tiếp tục tới <span class="text-orange-500 font-bold">TKT Study</span></p>
+                </div>
+            </div>
+
+            <!-- Danh sách tài khoản Google đã lưu -->
+            <div id="google-account-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+            <!-- Thêm tài khoản Google mới để test phân biệt nick -->
+            <form onsubmit="handleAddGoogleAccount(event)" class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
+                <p class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-plus text-orange-500"></i> Sử dụng một tài khoản khác
+                </p>
+                <input type="text" id="new-gg-name" required placeholder="Họ và tên (VD: Trần Minh Hoàng)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
+                <input type="email" id="new-gg-email" required placeholder="Email Google (VD: hoang@gmail.com)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
+                <button type="submit" class="w-full py-2.5 rounded-xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
+                    Thêm tài khoản & Đăng nhập
+                </button>
+            </form>
         </div>
     </div>
 
@@ -890,19 +916,161 @@
             document.getElementById('auth-modal')?.classList.add('hidden');
         }
 
-        function googleLogin() {
-            currentUser = { name: "Nguyễn Thị Mai", email: "mai@gmail.com" };
+        const TKT_ACCOUNTS_KEY = 'tkt_study_google_accounts_v1';
+        const TKT_ACTIVE_UID_KEY = 'tkt_study_active_uid_v1';
+
+        // Dán Google Client ID thật của bạn (lấy miễn phí trên Google Cloud Console) vào đây:
+        // Ví dụ: "1234567890-abcdefg.apps.googleusercontent.com"
+        const GOOGLE_CLIENT_ID = "350752240347-nqifvq3o2mmuburcsk5mpsstadttf6it.apps.googleusercontent.com";
+
+        let googleTokenClient = null;
+
+        function getSavedAccounts() {
+            try {
+                const raw = localStorage.getItem(TKT_ACCOUNTS_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return [];
+        }
+
+        function saveAccounts(accounts) {
+            localStorage.setItem(TKT_ACCOUNTS_KEY, JSON.stringify(accounts));
+        }
+
+        function openGoogleAccountPicker() {
+            // 1. Nếu đã điền GOOGLE_CLIENT_ID -> Mở popup chọn tài khoản Google THẬT của người dùng
+            if (GOOGLE_CLIENT_ID && window.google && window.google.accounts && window.google.accounts.oauth2) {
+                closeAuthModal();
+                googleTokenClient = window.google.accounts.oauth2.initTokenClient({
+                    client_id: GOOGLE_CLIENT_ID,
+                    scope: 'openid profile email',
+                    prompt: 'select_account', // Bắt buộc Google luôn hiện bảng chọn nick thật
+                    callback: async (tokenResponse) => {
+                        if (tokenResponse.error) {
+                            showToast("Đã hủy hoặc lỗi đăng nhập Google: " + tokenResponse.error, "info");
+                            return;
+                        }
+                        try {
+                            const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                headers: { Authorization: 'Bearer ' + tokenResponse.access_token }
+                            });
+                            const profile = await res.json();
+                            const realUser = {
+                                uid: profile.sub,
+                                name: profile.name || profile.email,
+                                email: profile.email,
+                                avatar: profile.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(profile.name || 'User')}`,
+                                streak: 1
+                            };
+
+                            const accounts = getSavedAccounts();
+                            const existingIdx = accounts.findIndex(a => a.uid === realUser.uid);
+                            if (existingIdx >= 0) {
+                                realUser.streak = accounts[existingIdx].streak || 1;
+                                accounts[existingIdx] = realUser;
+                            } else {
+                                accounts.push(realUser);
+                            }
+                            saveAccounts(accounts);
+                            selectGoogleAccount(realUser.uid);
+                        } catch (err) {
+                            showToast("Không thể lấy thông tin tài khoản Google.", "info");
+                        }
+                    }
+                });
+                googleTokenClient.requestAccessToken();
+                return;
+            }
+
+            // 2. Nếu chưa điền GOOGLE_CLIENT_ID -> Mở bảng thông báo để người dùng tự nhập/gắn Client ID
+            closeAuthModal();
+            const listEl = document.getElementById('google-account-list');
+            const accounts = getSavedAccounts();
+
+            if (listEl) {
+                const noticeHtml = `
+                    <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-800 dark:text-amber-300 leading-relaxed mb-2">
+                        <strong>Chưa gắn GOOGLE_CLIENT_ID:</strong> Để trình duyệt bật bảng chọn <strong>tài khoản Google thật</strong> của từng người dùng, bạn chỉ cần dán Client ID (tạo miễn phí trên Google Cloud Console) vào biến <code class="px-1 py-0.5 bg-amber-100 dark:bg-amber-900/60 rounded">GOOGLE_CLIENT_ID</code> trong code.
+                    </div>
+                `;
+                listEl.innerHTML = noticeHtml + (accounts.length > 0 ? accounts.map(acc => `
+                    <button type="button" onclick="selectGoogleAccount('${acc.uid}')" class="w-full flex items-center justify-between p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-orange-500 hover:bg-orange-50/50 dark:hover:bg-slate-800/80 transition-all text-left">
+                        <div class="flex items-center gap-3">
+                            <img src="${acc.avatar}" alt="${acc.name}" class="w-10 h-10 rounded-full border-2 border-orange-500/70 bg-white dark:bg-slate-900 object-cover">
+                            <div>
+                                <div class="text-xs font-bold text-slate-900 dark:text-white">${acc.name}</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">${acc.email}</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 text-[10px] font-bold">
+                            🔥 ${acc.streak} ngày
+                        </span>
+                    </button>
+                `).join('') : '<p class="text-xs text-slate-400 text-center py-2">Chưa có tài khoản nào được lưu trên trình duyệt này.</p>');
+            }
+
+            document.getElementById('google-picker-modal')?.classList.remove('hidden');
+        }
+
+        function closeGoogleAccountPicker() {
+            document.getElementById('google-picker-modal')?.classList.add('hidden');
+        }
+
+        function selectGoogleAccount(uid) {
+            const accounts = getSavedAccounts();
+            const acc = accounts.find(a => a.uid === uid);
+            if (!acc) return;
+
+            currentUser = acc;
+            userStreak = acc.streak;
+            localStorage.setItem(TKT_ACTIVE_UID_KEY, uid);
+
             document.getElementById('auth-buttons')?.classList.add('hidden');
             document.getElementById('user-menu')?.classList.remove('hidden');
-            document.getElementById('nav-username').innerText = currentUser.name;
-            document.getElementById('nav-streak-count').innerText = userStreak;
-            document.getElementById('streak-banner-count').innerText = userStreak;
-            closeAuthModal();
-            showToast("Đăng nhập thành công! Ngọn lửa Streak 5 ngày đã sẵn sàng 🔥", "success");
+            document.getElementById('nav-username').innerText = acc.name;
+            document.getElementById('nav-avatar').src = acc.avatar;
+            document.getElementById('user-avatar-preview').src = acc.avatar;
+            document.getElementById('profile-fullname').value = acc.name;
+            document.getElementById('nav-streak-count').innerText = acc.streak;
+            document.getElementById('streak-banner-count').innerText = acc.streak;
+
+            closeGoogleAccountPicker();
+            showToast(`Đã đăng nhập: ${acc.name} (${acc.email})`, "success");
+        }
+
+        function handleAddGoogleAccount(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('new-gg-name');
+            const emailInput = document.getElementById('new-gg-email');
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim().toLowerCase();
+            if (!name || !email) return;
+
+            const accounts = getSavedAccounts();
+            let existing = accounts.find(a => a.email === email);
+            if (!existing) {
+                existing = {
+                    uid: 'gg_' + Date.now(),
+                    name,
+                    email,
+                    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`,
+                    streak: 1
+                };
+                accounts.push(existing);
+                saveAccounts(accounts);
+            } else {
+                existing.name = name;
+                saveAccounts(accounts);
+            }
+
+            nameInput.value = '';
+            emailInput.value = '';
+            selectGoogleAccount(existing.uid);
         }
 
         function handleLogout() {
             currentUser = null;
+            localStorage.removeItem(TKT_ACTIVE_UID_KEY);
             document.getElementById('auth-buttons')?.classList.remove('hidden');
             document.getElementById('user-menu')?.classList.add('hidden');
             showToast("Đã đăng xuất", "info");
@@ -913,8 +1081,17 @@
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    document.getElementById('user-avatar-preview').src = e.target.result;
-                    document.getElementById('nav-avatar').src = e.target.result;
+                    const dataUrl = e.target.result;
+                    document.getElementById('user-avatar-preview').src = dataUrl;
+                    document.getElementById('nav-avatar').src = dataUrl;
+                    if (currentUser) {
+                        const accounts = getSavedAccounts();
+                        const target = accounts.find(a => a.uid === currentUser.uid);
+                        if (target) {
+                            target.avatar = dataUrl;
+                            saveAccounts(accounts);
+                        }
+                    }
                     showToast("Cập nhật avatar thành công!", "success");
                 }
                 reader.readAsDataURL(file);
@@ -925,118 +1102,143 @@
             if (e) e.preventDefault();
             const nameInput = document.getElementById('profile-fullname');
             if (nameInput && nameInput.value.trim() !== "") {
-                document.getElementById('nav-username').innerText = nameInput.value.trim();
+                const newName = nameInput.value.trim();
+                document.getElementById('nav-username').innerText = newName;
+                if (currentUser) {
+                    currentUser.name = newName;
+                    const accounts = getSavedAccounts();
+                    const target = accounts.find(a => a.uid === currentUser.uid);
+                    if (target) {
+                        target.name = newName;
+                        saveAccounts(accounts);
+                    }
+                }
             }
             showToast("Lưu thông tin thành công!", "success");
         }
 
+        // Tự động khôi phục nick đang đăng nhập nếu người dùng tải lại trang
+        (function restoreActiveUser() {
+            const savedUid = localStorage.getItem(TKT_ACTIVE_UID_KEY);
+            if (savedUid) {
+                const acc = getSavedAccounts().find(a => a.uid === savedUid);
+                if (acc) selectGoogleAccount(savedUid);
+            }
+        })();
+
+        // ==================== CHUYỂN TAB CHÍNH ====================
         function switchMainTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
-            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                btn.className = "nav-tab-btn px-3 py-2 rounded-2xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-orange-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 whitespace-nowrap";
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
             });
 
-            const activeBtn = document.getElementById(`nav-btn-${tabId}`);
-            if (activeBtn) {
-                activeBtn.className = "nav-tab-btn px-3 py-2 rounded-2xl text-xs font-bold text-orange-600 bg-orange-50 dark:bg-slate-800/80 dark:text-orange-400 transition-all flex items-center gap-2 whitespace-nowrap shadow-sm";
-            }
-
-            const target = document.getElementById(`tab-${tabId}`);
+            const target = document.getElementById('tab-' + tabId);
             if (target) {
                 target.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-        }
 
-        function switchPlaygroundLang(lang) {
-            const btnPy = document.getElementById('lang-btn-python');
-            const btnCpp = document.getElementById('lang-btn-cpp');
-            const btnHtml = document.getElementById('lang-btn-html');
-            const iframe = document.getElementById('online-compiler-iframe');
-
-            // Reset all buttons styling
-            [btnPy, btnCpp, btnHtml].forEach(btn => {
-                if(btn) btn.className = "px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition-all flex items-center gap-2";
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.className = 'nav-tab-btn px-3 py-2 rounded-2xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-orange-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 whitespace-nowrap';
             });
 
-            if (lang === 'python') {
-                btnPy.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all flex items-center gap-2";
-                if (iframe) iframe.src = "https://onecompiler.com/embed/python";
-                showToast("Đã tải trình biên dịch Python 3!", "info");
-            } else if (lang === 'cpp') {
-                btnCpp.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all flex items-center gap-2";
-                if (iframe) iframe.src = "https://onecompiler.com/embed/cpp";
-                showToast("Đã tải trình biên dịch C++!", "info");
-            } else if (lang === 'html') {
-                btnHtml.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all flex items-center gap-2";
-                if (iframe) iframe.src = "https://onecompiler.com/embed/html";
-                showToast("Đã tải trình biên dịch HTML/CSS!", "info");
+            const activeBtn = document.getElementById('nav-btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = 'nav-tab-btn px-3 py-2 rounded-2xl text-xs font-bold text-orange-600 bg-orange-50 dark:bg-slate-800/80 dark:text-orange-400 transition-all flex items-center gap-2 whitespace-nowrap shadow-sm';
             }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function switchQuizCategory(cat) {
-            ['tin10', 'tin11', 'tin12-thptqg'].forEach(c => {
-                const b = document.getElementById(`quiz-cat-${c}`);
-                if (b) b.className = "p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-heading font-bold transition-all text-center flex flex-col items-center justify-center gap-3 hover:border-orange-500 hover:scale-[1.02]";
+        // ==================== KHÓA HỌC & VIDEO ====================
+        function switchCourseClass(classId) {
+            ['10', '11', 'thptqg'].forEach(id => {
+                const btn = document.getElementById('course-tab-' + id);
+                if (!btn) return;
+                if (id === classId) {
+                    btn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold orange-gradient text-white orange-glow transition-all';
+                } else {
+                    btn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
+                }
             });
-
-            const active = document.getElementById(`quiz-cat-${cat}`);
-            if (active) active.className = "p-6 rounded-3xl border-2 border-orange-500 bg-orange-50 dark:bg-slate-800 text-orange-600 dark:text-orange-400 font-heading font-bold transition-all text-center flex flex-col items-center justify-center gap-3 shadow-md hover:scale-[1.02]";
-
-            const sub = document.getElementById('thptqg-subtabs');
-            const title = document.getElementById('quiz-content-title');
-
-            if (cat === 'tin12-thptqg') {
-                sub.classList.remove('hidden');
-                title.innerText = "Danh Sách Đề Thi - Tin Lớp 12 & THPT Quốc Gia";
-            } else {
-                sub.classList.add('hidden');
-                const names = { tin10: 'Tin Học Lớp 10', tin11: 'Tin Học Lớp 11' };
-                title.innerText = `Danh Sách Đề Thi - ${names[cat]}`;
-            }
+            showToast('Đang hiển thị khóa học: ' + (classId === 'thptqg' ? 'THPT QG' : 'Lớp ' + classId), 'info');
         }
 
-        function switchThptSubtab(sub) {
-            const b1 = document.getElementById('subtab-chinhthuc');
-            const b2 = document.getElementById('subtab-thithu');
-            if (sub === 'chinhthuc') {
-                b1.className = "px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all";
-                b2.className = "px-6 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition-all";
-            } else {
-                b2.className = "px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all";
-                b1.className = "px-6 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 transition-all";
-            }
-        }
-
-        function switchCourseClass(cls) {
-            ['10', '11', 'thptqg'].forEach(c => {
-                const btn = document.getElementById(`course-tab-${c}`);
-                if (btn) btn.className = "px-6 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all";
-            });
-            const activeBtn = document.getElementById(`course-tab-${cls}`);
-            if (activeBtn) activeBtn.className = "px-6 py-2.5 rounded-2xl text-xs font-bold orange-gradient text-white orange-glow transition-all";
-            
-            const titles = {
-                '10': 'Tin Học Lớp 10 (299.000đ)',
-                '11': 'Tin Học Lớp 11 (349.000đ)',
-                'thptqg': 'Tin Học THPT Quốc Gia (499.000đ)'
-            };
-            showToast(`Đã chọn xem danh sách: ${titles[cls]}`, "info");
-        }
-
-        function playLessonVideo(title, duration) {
+        function playLessonVideo(title, meta) {
+            switchMainTab('courses');
             const container = document.getElementById('video-player-container');
-            const titleElem = document.getElementById('video-playing-title');
-            if (container && titleElem) {
-                titleElem.innerHTML = `<i class="fa-solid fa-circle-play text-orange-500"></i> ${title} (${duration})`;
-                container.classList.remove('hidden');
-                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const titleEl = document.getElementById('video-playing-title');
+            if (titleEl) {
+                titleEl.innerHTML = `<i class="fa-solid fa-circle-play text-orange-500"></i> ${title} <span class="text-xs font-normal text-slate-400 ml-2">(${meta || ''})</span>`;
             }
-            showToast(`Đang mở video bài giảng: ${title}`, "success");
+            if (container) {
+                container.classList.remove('hidden');
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
 
         function closeVideoPlayer() {
             document.getElementById('video-player-container')?.classList.add('hidden');
+        }
+
+        // ==================== THI THỬ ====================
+        function switchQuizCategory(category) {
+            ['tin10', 'tin11', 'tin12-thptqg'].forEach(id => {
+                const btn = document.getElementById('quiz-cat-' + id);
+                if (!btn) return;
+                if (id === category) {
+                    btn.className = 'p-6 rounded-3xl border-2 border-orange-500 bg-orange-50 dark:bg-slate-800 text-orange-600 dark:text-orange-400 font-heading font-bold transition-all text-center flex flex-col items-center justify-center gap-3 shadow-md hover:scale-[1.02]';
+                } else {
+                    btn.className = 'p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-heading font-bold transition-all text-center flex flex-col items-center justify-center gap-3 hover:border-orange-500 hover:scale-[1.02]';
+                }
+            });
+
+            const subtabs = document.getElementById('thptqg-subtabs');
+            const titleEl = document.getElementById('quiz-content-title');
+            if (category === 'tin12-thptqg') {
+                subtabs?.classList.remove('hidden');
+                if (titleEl) titleEl.innerText = 'Danh Sách Đề Thi - Lớp 12 & THPT QG';
+            } else if (category === 'tin11') {
+                subtabs?.classList.add('hidden');
+                if (titleEl) titleEl.innerText = 'Danh Sách Đề Thi - Tin Học Lớp 11';
+            } else {
+                subtabs?.classList.add('hidden');
+                if (titleEl) titleEl.innerText = 'Danh Sách Đề Thi - Tin Học Lớp 10';
+            }
+        }
+
+        function switchThptSubtab(subtab) {
+            const btnChinh = document.getElementById('subtab-chinhthuc');
+            const btnThu = document.getElementById('subtab-thithu');
+            if (subtab === 'chinhthuc') {
+                if (btnChinh) btnChinh.className = 'px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all';
+                if (btnThu) btnThu.className = 'px-6 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-all';
+            } else {
+                if (btnThu) btnThu.className = 'px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all';
+                if (btnChinh) btnChinh.className = 'px-6 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-all';
+            }
+        }
+
+        // ==================== CODE ONLINE ====================
+        function switchPlaygroundLang(lang) {
+            const iframe = document.getElementById('online-compiler-iframe');
+            const urls = {
+                python: 'https://onecompiler.com/embed/python',
+                cpp: 'https://onecompiler.com/embed/cpp',
+                html: 'https://onecompiler.com/embed/html'
+            };
+            if (iframe && urls[lang]) {
+                iframe.src = urls[lang];
+            }
+
+            ['python', 'cpp', 'html'].forEach(id => {
+                const btn = document.getElementById('lang-btn-' + id);
+                if (!btn) return;
+                if (id === lang) {
+                    btn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all flex items-center gap-2';
+                } else {
+                    btn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2';
+                }
+            });
         }
     </script>
 </body>
