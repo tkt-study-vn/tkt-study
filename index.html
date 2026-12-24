@@ -1083,9 +1083,29 @@
 
         function handleLogout() {
             currentUser = null;
+            userStreak = 5;
             localStorage.removeItem(TKT_ACTIVE_UID_KEY);
+
+            // Ẩn menu người dùng đã đăng nhập và hiện lại nút Đăng Nhập / Đăng Ký
             document.getElementById('auth-buttons')?.classList.remove('hidden');
             document.getElementById('user-menu')?.classList.add('hidden');
+
+            // Reset các ô thông tin hồ sơ về trạng thái mặc định chưa đăng nhập
+            const defaultAvatar = 'https://api.dicebear.com/7.x/avataaars/svg?seed=Guest';
+            const navUsername = document.getElementById('nav-username');
+            const navAvatar = document.getElementById('nav-avatar');
+            const avatarPreview = document.getElementById('user-avatar-preview');
+            const fullnameInput = document.getElementById('profile-fullname');
+            const navStreak = document.getElementById('nav-streak-count');
+            const bannerStreak = document.getElementById('streak-banner-count');
+
+            if (navUsername) navUsername.innerText = '';
+            if (navAvatar) navAvatar.src = defaultAvatar;
+            if (avatarPreview) avatarPreview.src = defaultAvatar;
+            if (fullnameInput) fullnameInput.value = '';
+            if (navStreak) navStreak.innerText = '0';
+            if (bannerStreak) bannerStreak.innerText = '0';
+
             showToast("Đã đăng xuất", "info");
         }
 
