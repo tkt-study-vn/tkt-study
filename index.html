@@ -966,7 +966,11 @@
                             const accounts = getSavedAccounts();
                             const existingIdx = accounts.findIndex(a => a.uid === realUser.uid);
                             if (existingIdx >= 0) {
-                                realUser.streak = accounts[existingIdx].streak || 1;
+                                // Giữ lại tên, ảnh đại diện và streak đã tùy chỉnh của người dùng
+                                const saved = accounts[existingIdx];
+                                realUser.streak = saved.streak || 1;
+                                realUser.name = saved.name || realUser.name;
+                                realUser.avatar = saved.avatar || realUser.avatar;
                                 accounts[existingIdx] = realUser;
                             } else {
                                 accounts.push(realUser);
