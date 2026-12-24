@@ -955,28 +955,37 @@
                                 headers: { Authorization: 'Bearer ' + tokenResponse.access_token }
                             });
                             const profile = await res.json();
-                            const realUser = {
-                                uid: profile.sub,
-                                name: profile.name || profile.email,
-                                email: profile.email,
-                                avatar: profile.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(profile.name || 'User')}`,
-                                streak: 1
-                            };
-
+                            const uid = String(profile.sub || '').trim();
                             const accounts = getSavedAccounts();
-                            const existingIdx = accounts.findIndex(a => a.uid === realUser.uid);
+                            const existingIdx = accounts.findIndex(a => String(a.uid).trim() === uid);
+
                             if (existingIdx >= 0) {
-                                // Giữ lại tên, ảnh đại diện và streak đã tùy chỉnh của người dùng
+                                // Giữ NGUYÊN tên, ảnh đại diện và streak người dùng đã tự sửa trước đó
                                 const saved = accounts[existingIdx];
-                                realUser.streak = saved.streak || 1;
-                                realUser.name = saved.name || realUser.name;
-                                realUser.avatar = saved.avatar || realUser.avatar;
-                                accounts[existingIdx] = realUser;
+                                saved.email = profile.email || saved.email;
+                                if (!saved.name || saved.name.trim() === '') {
+                                    saved.name = profile.name || profile.email;
+                                }
+                                if (!saved.avatar || saved.avatar.trim() === '') {
+                                    saved.avatar = profile.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(saved.name || 'User')}`;
+                                }
+                                if (!saved.streak) saved.streak = 1;
+                                accounts[existingIdx] = saved;
+                                saveAccounts(accounts);
+                                selectGoogleAccount(saved.uid);
                             } else {
-                                accounts.push(realUser);
+                                // Lần đầu đăng nhập bằng tài khoản Google này mới lấy tên & ảnh từ Google
+                                const newUser = {
+                                    uid: uid,
+                                    name: profile.name || profile.email,
+                                    email: profile.email,
+                                    avatar: profile.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(profile.name || 'User')}`,
+                                    streak: 1
+                                };
+                                accounts.push(newUser);
+                                saveAccounts(accounts);
+                                selectGoogleAccount(newUser.uid);
                             }
-                            saveAccounts(accounts);
-                            selectGoogleAccount(realUser.uid);
                         } catch (err) {
                             showToast("Không thể lấy thông tin tài khoản Google.", "info");
                         }
@@ -1089,8 +1098,9 @@
                     document.getElementById('user-avatar-preview').src = dataUrl;
                     document.getElementById('nav-avatar').src = dataUrl;
                     if (currentUser) {
+                        currentUser.avatar = dataUrl;
                         const accounts = getSavedAccounts();
-                        const target = accounts.find(a => a.uid === currentUser.uid);
+                        const target = accounts.find(a => String(a.uid).trim() === String(currentUser.uid).trim());
                         if (target) {
                             target.avatar = dataUrl;
                             saveAccounts(accounts);
@@ -1111,7 +1121,7 @@
                 if (currentUser) {
                     currentUser.name = newName;
                     const accounts = getSavedAccounts();
-                    const target = accounts.find(a => a.uid === currentUser.uid);
+                    const target = accounts.find(a => String(a.uid).trim() === String(currentUser.uid).trim());
                     if (target) {
                         target.name = newName;
                         saveAccounts(accounts);
