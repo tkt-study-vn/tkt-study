@@ -498,82 +498,28 @@
         <div id="tab-leaderboard" class="tab-content hidden py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
                 <div class="text-center max-w-3xl mx-auto space-y-3">
-                    <span class="px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 text-xs font-bold uppercase tracking-wider">Vinh Danh Cao Thủ</span>
+                    <span class="px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 text-xs font-bold uppercase tracking-wider">Đồng Bộ Thời Gian Thực</span>
                     <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white">Bảng Xếp Hạng Học Sinh</h2>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm">Top học sinh có thành tích làm bài thi thử và tích điểm rèn luyện xuất sắc nhất</p>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Xếp hạng trực tiếp dựa trên điểm số, số bài đã hoàn thành và chuỗi ngày học của từng học sinh</p>
                 </div>
 
-                <!-- TOP 3 PODIUM -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-6">
-                    <!-- Top 2 (Bạc) -->
-                    <div class="order-2 md:order-1 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 text-center space-y-4 shadow-sm relative">
-                        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-slate-300 dark:bg-slate-600 text-slate-800 dark:text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white dark:border-slate-800">
-                            2
-                        </div>
-                        <div class="w-20 h-20 mx-auto rounded-full p-1 bg-gradient-to-tr from-slate-400 to-slate-200 shadow-lg relative">
-                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Hoang" alt="Top 2" class="w-full h-full rounded-full object-cover bg-slate-900">
-                            <span class="absolute -bottom-1 -right-1 text-slate-400 text-xl"><i class="fa-solid fa-medal"></i></span>
-                        </div>
-                        <div>
-                            <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Trần Minh Hoàng</h4>
-                            <p class="text-xs text-slate-400">THPT Chuyên KHTN</p>
-                        </div>
-                        <div class="py-2 px-4 rounded-2xl bg-slate-100 dark:bg-slate-900/60 inline-block">
-                            <span class="text-lg font-black text-slate-700 dark:text-slate-300">9.8</span>
-                            <span class="text-[10px] text-slate-400 font-semibold block">ĐIỂM TRUNG BÌNH</span>
-                        </div>
-                    </div>
-
-                    <!-- Top 1 (Vàng) -->
-                    <div class="order-1 md:order-2 bg-gradient-to-b from-orange-500/10 via-amber-500/5 to-white dark:to-slate-800 p-8 rounded-3xl border-2 border-orange-500 text-center space-y-4 shadow-xl relative -mt-4">
-                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full orange-gradient text-white flex items-center justify-center font-black text-lg orange-glow border-2 border-white dark:border-slate-900">
-                            1
-                        </div>
-                        <div class="w-24 h-24 mx-auto rounded-full p-1.5 orange-gradient orange-glow relative">
-                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mai" alt="Top 1" class="w-full h-full rounded-full object-cover bg-slate-900">
-                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-amber-400 text-2xl drop-shadow-md"><i class="fa-solid fa-crown"></i></span>
-                        </div>
-                        <div>
-                            <h4 class="font-heading font-black text-xl text-slate-900 dark:text-white">Nguyễn Thị Mai</h4>
-                            <p class="text-xs text-orange-500 font-semibold">THPT Chu Văn An</p>
-                        </div>
-                        <div class="py-2.5 px-6 rounded-2xl orange-gradient text-white orange-glow inline-block">
-                            <span class="text-2xl font-black">10.0</span>
-                            <span class="text-[10px] opacity-90 font-bold block tracking-wider">ĐIỂM TRUNG BÌNH</span>
-                        </div>
-                    </div>
-
-                    <!-- Top 3 (Đồng) -->
-                    <div class="order-3 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 text-center space-y-4 shadow-sm relative">
-                        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-amber-700 text-white flex items-center justify-center font-bold text-sm shadow-md border-2 border-white dark:border-slate-800">
-                            3
-                        </div>
-                        <div class="w-20 h-20 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-700 to-amber-500 shadow-lg relative">
-                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nam" alt="Top 3" class="w-full h-full rounded-full object-cover bg-slate-900">
-                            <span class="absolute -bottom-1 -right-1 text-amber-600 text-xl"><i class="fa-solid fa-medal"></i></span>
-                        </div>
-                        <div>
-                            <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Lê Văn Nam</h4>
-                            <p class="text-xs text-slate-400">THPT Phan Đình Phùng</p>
-                        </div>
-                        <div class="py-2 px-4 rounded-2xl bg-slate-100 dark:bg-slate-900/60 inline-block">
-                            <span class="text-lg font-black text-amber-600 dark:text-amber-400">9.6</span>
-                            <span class="text-[10px] text-slate-400 font-semibold block">ĐIỂM TRUNG BÌNH</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- TOP 3 PODIUM (Đổ dữ liệu thật động theo thời gian thực) -->
+                <div id="leaderboard-podium" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-6"></div>
 
                 <!-- Bảng danh sách chi tiết -->
                 <div class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                     <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-4">
                         <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                             <i class="fa-solid fa-list-ol text-orange-500"></i> Xếp Hạng Chi Tiết
+                            <span id="lb-live-indicator" class="ml-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> REAL-TIME
+                            </span>
                         </h3>
                         <div class="flex items-center gap-2">
-                            <button class="px-4 py-1.5 rounded-xl text-xs font-bold orange-gradient text-white">Toàn trường</button>
-                            <button class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">Lớp 12</button>
-                            <button class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">Lớp 11</button>
-                            <button class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">Lớp 10</button>
+                            <button type="button" id="lb-filter-all" onclick="setLeaderboardGradeFilter('all')" class="px-4 py-1.5 rounded-xl text-xs font-bold orange-gradient text-white transition-all">Tất cả các khối</button>
+                            <button type="button" id="lb-filter-12" onclick="setLeaderboardGradeFilter('12')" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">Lớp 12</button>
+                            <button type="button" id="lb-filter-11" onclick="setLeaderboardGradeFilter('11')" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">Lớp 11</button>
+                            <button type="button" id="lb-filter-10" onclick="setLeaderboardGradeFilter('10')" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">Lớp 10</button>
                         </div>
                     </div>
 
@@ -583,71 +529,47 @@
                                 <tr class="bg-slate-50 dark:bg-slate-900/50 text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
                                     <th class="py-4 px-6">Hạng</th>
                                     <th class="py-4 px-6">Học sinh</th>
-                                    <th class="py-4 px-6">Trường</th>
+                                    <th class="py-4 px-6">Trường / Khối</th>
                                     <th class="py-4 px-6 text-center">Đề đã làm</th>
                                     <th class="py-4 px-6 text-center">Chuỗi Streak</th>
-                                    <th class="py-4 px-6 text-right">Điểm TB</th>
+                                    <th class="py-4 px-6 text-right">Tổng Điểm</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 dark:divide-slate-700/60 text-xs">
-                                <tr class="hover:bg-orange-500/5 transition-all">
-                                    <td class="py-4 px-6 font-bold text-orange-500">#1</td>
-                                    <td class="py-4 px-6 flex items-center gap-3">
-                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mai" class="w-8 h-8 rounded-full border border-orange-500 bg-slate-900">
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">Nguyễn Thị Mai</span>
-                                    </td>
-                                    <td class="py-4 px-6 text-slate-500 dark:text-slate-400">THPT Chu Văn An</td>
-                                    <td class="py-4 px-6 text-center font-semibold text-slate-700 dark:text-slate-300">28 bài</td>
-                                    <td class="py-4 px-6 text-center text-orange-500 font-bold"><i class="fa-solid fa-fire"></i> 14 ngày</td>
-                                    <td class="py-4 px-6 text-right font-black text-orange-500 text-sm">10.0</td>
-                                </tr>
-                                <tr class="hover:bg-orange-500/5 transition-all">
-                                    <td class="py-4 px-6 font-bold text-slate-400">#2</td>
-                                    <td class="py-4 px-6 flex items-center gap-3">
-                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Hoang" class="w-8 h-8 rounded-full border border-slate-400 bg-slate-900">
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">Trần Minh Hoàng</span>
-                                    </td>
-                                    <td class="py-4 px-6 text-slate-500 dark:text-slate-400">THPT Chuyên KHTN</td>
-                                    <td class="py-4 px-6 text-center font-semibold text-slate-700 dark:text-slate-300">25 bài</td>
-                                    <td class="py-4 px-6 text-center text-orange-500 font-bold"><i class="fa-solid fa-fire"></i> 10 ngày</td>
-                                    <td class="py-4 px-6 text-right font-black text-slate-700 dark:text-slate-200 text-sm">9.8</td>
-                                </tr>
-                                <tr class="hover:bg-orange-500/5 transition-all">
-                                    <td class="py-4 px-6 font-bold text-amber-700">#3</td>
-                                    <td class="py-4 px-6 flex items-center gap-3">
-                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nam" class="w-8 h-8 rounded-full border border-amber-700 bg-slate-900">
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">Lê Văn Nam</span>
-                                    </td>
-                                    <td class="py-4 px-6 text-slate-500 dark:text-slate-400">THPT Phan Đình Phùng</td>
-                                    <td class="py-4 px-6 text-center font-semibold text-slate-700 dark:text-slate-300">22 bài</td>
-                                    <td class="py-4 px-6 text-center text-orange-500 font-bold"><i class="fa-solid fa-fire"></i> 8 ngày</td>
-                                    <td class="py-4 px-6 text-right font-black text-slate-700 dark:text-slate-200 text-sm">9.6</td>
-                                </tr>
-                                <tr class="hover:bg-orange-500/5 transition-all">
-                                    <td class="py-4 px-6 font-bold text-slate-400">#4</td>
-                                    <td class="py-4 px-6 flex items-center gap-3">
-                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Linh" class="w-8 h-8 rounded-full bg-slate-900">
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">Phạm Khánh Linh</span>
-                                    </td>
-                                    <td class="py-4 px-6 text-slate-500 dark:text-slate-400">THPT Kim Liên</td>
-                                    <td class="py-4 px-6 text-center font-semibold text-slate-700 dark:text-slate-300">20 bài</td>
-                                    <td class="py-4 px-6 text-center text-orange-500 font-bold"><i class="fa-solid fa-fire"></i> 7 ngày</td>
-                                    <td class="py-4 px-6 text-right font-black text-slate-700 dark:text-slate-200 text-sm">9.4</td>
-                                </tr>
-                                <tr class="hover:bg-orange-500/5 transition-all">
-                                    <td class="py-4 px-6 font-bold text-slate-400">#5</td>
-                                    <td class="py-4 px-6 flex items-center gap-3">
-                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Huy" class="w-8 h-8 rounded-full bg-slate-900">
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">Đặng Quang Huy</span>
-                                    </td>
-                                    <td class="py-4 px-6 text-slate-500 dark:text-slate-400">THPT Yên Hòa</td>
-                                    <td class="py-4 px-6 text-center font-semibold text-slate-700 dark:text-slate-300">18 bài</td>
-                                    <td class="py-4 px-6 text-center text-orange-500 font-bold"><i class="fa-solid fa-fire"></i> 5 ngày</td>
-                                    <td class="py-4 px-6 text-right font-black text-slate-700 dark:text-slate-200 text-sm">9.2</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                            <tbody id="leaderboard-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/60 text-xs"></tbody>
+                    <div id="quiz-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between hover:border-orange-500/50 transition-all">
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản</h4>
+                                <p class="text-xs text-slate-400">40 Câu hỏi | Thời gian: 45 Phút</p>
+                            </div>
+                            <button onclick="startExamSimulation('Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản', '10')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow whitespace-nowrap">
+                                Vào Thi
+                            </button>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between hover:border-orange-500/50 transition-all">
+                            <div class="space-y-1">
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Đề Thi Số 02 - Tổng Ôn Tập Đánh Giá Năng Lực</h4>
+                                <p class="text-xs text-slate-400">40 Câu hỏi | Thời gian: 45 Phút</p>
+                            </div>
+                            <button onclick="startExamSimulation('Đề Thi Số 02 - Tổng Ôn Tập Đánh Giá Năng Lực', '10')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow whitespace-nowrap">
+                                Vào Thi
+                            </button>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Khung Làm Bài Kiểm Tra Trực Tiếp (Tự động cộng tổng điểm khi nộp bài) -->
+                <div id="active-exam-box" class="hidden bg-white dark:bg-slate-800 rounded-3xl p-8 border-2 border-orange-500 shadow-xl space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700 pb-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-500">Đang Làm Bài Kiểm Tra</span>
+                            <h3 id="exam-modal-title" class="font-heading font-bold text-xl text-slate-900 dark:text-white mt-0.5"></h3>
+                        </div>
+                        <button onclick="cancelExamSimulation()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-xs font-bold hover:opacity-90">
+                            Hủy bài
+                        </button>
+                    </div>
+                    <form id="exam-questions-form" onsubmit="submitExamSimulation(event)" class="space-y-5"></form>
                 </div>
             </div>
         </div>
@@ -918,6 +840,7 @@
 
         const TKT_ACCOUNTS_KEY = 'tkt_study_google_accounts_v1';
         const TKT_ACTIVE_UID_KEY = 'tkt_study_active_uid_v1';
+        let activeLeaderboardGrade = 'all';
 
         // Dán Google Client ID thật của bạn (lấy miễn phí trên Google Cloud Console) vào đây:
         // Ví dụ: "1234567890-abcdefg.apps.googleusercontent.com"
@@ -935,7 +858,267 @@
 
         function saveAccounts(accounts) {
             localStorage.setItem(TKT_ACCOUNTS_KEY, JSON.stringify(accounts));
+            // Phát sự kiện storage để các tab trình duyệt cùng mở tự động đồng bộ real-time
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: TKT_ACCOUNTS_KEY,
+                newValue: JSON.stringify(accounts)
+            }));
+            renderLeaderboard();
         }
+
+        function normalizeAccountStats(acc) {
+            const examsCount = Number(acc.examsCount || 0);
+            const totalScore = Number(Number(acc.totalScore || 0).toFixed(1));
+            return {
+                ...acc,
+                grade: ['10', '11', '12'].includes(String(acc.grade)) ? String(acc.grade) : '12',
+                school: acc.school && acc.school.trim() ? acc.school.trim() : 'Học sinh TKT Study',
+                examsCount,
+                totalScore,
+                streak: Number(acc.streak || 1)
+            };
+        }
+
+        function setLeaderboardGradeFilter(grade) {
+            activeLeaderboardGrade = grade;
+            ['all', '12', '11', '10'].forEach(g => {
+                const btn = document.getElementById('lb-filter-' + g);
+                if (!btn) return;
+                if (g === grade) {
+                    btn.className = 'px-4 py-1.5 rounded-xl text-xs font-bold orange-gradient text-white transition-all';
+                } else {
+                    btn.className = 'px-4 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all';
+                }
+            });
+            renderLeaderboard();
+        }
+
+        // Bộ câu hỏi mẫu để làm bài kiểm tra thật và tự động cộng tổng điểm lên BXH
+        const EXAM_SAMPLE_QUESTIONS = [
+            {
+                q: "Câu 1: Đơn vị cơ bản nhỏ nhất lưu trữ thông tin trong máy tính là gì?",
+                options: ["Byte", "Bit", "KB", "MB"],
+                correct: 1
+            },
+            {
+                q: "Câu 2: Trong Python, câu lệnh nào dùng để in dữ liệu ra màn hình?",
+                options: ["echo()", "console.log()", "print()", "printf()"],
+                correct: 2
+            },
+            {
+                q: "Câu 3: Thiết bị nào sau đây là thiết bị vào (Input)?",
+                options: ["Màn hình", "Máy in", "Bàn phím", "Loa"],
+                correct: 2
+            },
+            {
+                q: "Câu 4: Hệ nhị phân sử dụng bao nhiêu chữ số để biểu diễn dữ liệu?",
+                options: ["2 chữ số (0 và 1)", "8 chữ số", "10 chữ số", "16 chữ số"],
+                correct: 0
+            }
+        ];
+
+        let currentExamMeta = null;
+
+        function startExamSimulation(examTitle, grade = '10') {
+            if (!currentUser) {
+                openAuthModal();
+                showToast("Hãy đăng nhập Google trước để điểm bài kiểm tra được cộng vào tổng điểm của bạn!", "info");
+                return;
+            }
+            currentExamMeta = { title: examTitle, grade: String(grade) };
+            const box = document.getElementById('active-exam-box');
+            const titleEl = document.getElementById('exam-modal-title');
+            const formEl = document.getElementById('exam-questions-form');
+            if (!box || !titleEl || !formEl) return;
+
+            titleEl.innerText = examTitle;
+            formEl.innerHTML = EXAM_SAMPLE_QUESTIONS.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                    <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">${item.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-orange-500 text-xs text-slate-700 dark:text-slate-200">
+                                <input type="radio" name="q_${idx}" value="${oIdx}" class="accent-orange-500">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `
+                <div class="flex justify-end pt-2">
+                    <button type="submit" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
+                        <i class="fa-solid fa-check-circle mr-1.5"></i> Nộp Bài & Cộng Tổng Điểm
+                    </button>
+                </div>
+            `;
+
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelExamSimulation() {
+            currentExamMeta = null;
+            document.getElementById('active-exam-box')?.classList.add('hidden');
+        }
+
+        function submitExamSimulation(e) {
+            e.preventDefault();
+            if (!currentUser || !currentExamMeta) return;
+
+            let correctCount = 0;
+            EXAM_SAMPLE_QUESTIONS.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+                if (selected && Number(selected.value) === item.correct) {
+                    correctCount += 1;
+                }
+            });
+
+            // Quy đổi điểm bài kiểm tra (thang 10) và cộng dồn vào tổng điểm tích lũy
+            const examScore = Number(((correctCount / EXAM_SAMPLE_QUESTIONS.length) * 10).toFixed(1));
+            const accounts = getSavedAccounts();
+            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
+            if (idx === -1) return;
+
+            const prev = normalizeAccountStats(accounts[idx]);
+            const nextExams = prev.examsCount + 1;
+            const nextTotalScore = Number((prev.totalScore + examScore).toFixed(1));
+
+            accounts[idx] = {
+                ...prev,
+                grade: currentExamMeta.grade || prev.grade,
+                examsCount: nextExams,
+                totalScore: nextTotalScore
+            };
+
+            currentUser = accounts[idx];
+            saveAccounts(accounts);
+            cancelExamSimulation();
+            showToast(`Nộp bài xong! Bạn đạt ${examScore} điểm • Tổng điểm hiện tại: ${nextTotalScore}`, "success");
+        }
+
+        function renderLeaderboard() {
+            const podiumEl = document.getElementById('leaderboard-podium');
+            const tbodyEl = document.getElementById('leaderboard-table-body');
+            if (!podiumEl || !tbodyEl) return;
+
+            const rawAccounts = getSavedAccounts()
+                .map(normalizeAccountStats)
+                .filter(acc => activeLeaderboardGrade === 'all' || acc.grade === activeLeaderboardGrade)
+                .sort((a, b) => {
+                    if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+                    if (b.examsCount !== a.examsCount) return b.examsCount - a.examsCount;
+                    return b.streak - a.streak;
+                });
+
+            if (rawAccounts.length === 0) {
+                podiumEl.innerHTML = `
+                    <div class="md:col-span-3 bg-white dark:bg-slate-800 rounded-3xl p-8 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
+                        <div class="text-sm font-bold text-slate-700 dark:text-slate-200">Chưa có học sinh nào trong bảng xếp hạng này</div>
+                        <p class="text-xs text-slate-400">Hãy đăng nhập bằng tài khoản Google và làm bài kiểm tra để cộng tổng điểm lên bảng xếp hạng.</p>
+                    </div>
+                `;
+                tbodyEl.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 px-6 text-center text-slate-400">
+                            Chưa có dữ liệu xếp hạng thời gian thực.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const top1 = rawAccounts[0];
+            const top2 = rawAccounts[1];
+            const top3 = rawAccounts[2];
+
+            const renderSlot = (player, rank, orderClass, isFirst) => {
+                if (!player) {
+                    return `<div class="${orderClass} hidden md:block"></div>`;
+                }
+                const isMe = currentUser && String(currentUser.uid) === String(player.uid);
+                const badge = isMe ? `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-500 text-[10px] font-bold">Bạn</span>` : '';
+
+                if (isFirst) {
+                    return `
+                        <div class="${orderClass} bg-gradient-to-b from-orange-500/10 via-amber-500/5 to-white dark:to-slate-800 p-8 rounded-3xl border-2 border-orange-500 text-center space-y-4 shadow-xl relative -mt-4">
+                            <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full orange-gradient text-white flex items-center justify-center font-black text-lg orange-glow border-2 border-white dark:border-slate-900">1</div>
+                            <div class="w-24 h-24 mx-auto rounded-full p-1.5 orange-gradient orange-glow relative">
+                                <img src="${player.avatar}" alt="${player.name}" class="w-full h-full rounded-full object-cover bg-slate-900">
+                                <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-amber-400 text-2xl drop-shadow-md"><i class="fa-solid fa-crown"></i></span>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-black text-xl text-slate-900 dark:text-white">${player.name}${badge}</h4>
+                                <p class="text-xs text-orange-500 font-semibold">${player.school} • Khối ${player.grade}</p>
+                            </div>
+                            <div class="py-2.5 px-6 rounded-2xl orange-gradient text-white orange-glow inline-block">
+                                <span class="text-2xl font-black">${player.totalScore.toFixed(1)}</span>
+                                <span class="text-[10px] opacity-90 font-bold block tracking-wider">TỔNG ĐIỂM (${player.examsCount} BÀI)</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const rankBadgeClass = rank === 2
+                    ? 'bg-slate-300 dark:bg-slate-600 text-slate-800 dark:text-white'
+                    : 'bg-amber-700 text-white';
+                const ringClass = rank === 2
+                    ? 'from-slate-400 to-slate-200'
+                    : 'from-amber-700 to-amber-500';
+                const medalColor = rank === 2 ? 'text-slate-400' : 'text-amber-600';
+
+                return `
+                    <div class="${orderClass} bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 text-center space-y-4 shadow-sm relative">
+                        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full ${rankBadgeClass} flex items-center justify-center font-bold text-sm shadow-md border-2 border-white dark:border-slate-800">${rank}</div>
+                        <div class="w-20 h-20 mx-auto rounded-full p-1 bg-gradient-to-tr ${ringClass} shadow-lg relative">
+                            <img src="${player.avatar}" alt="${player.name}" class="w-full h-full rounded-full object-cover bg-slate-900">
+                            <span class="absolute -bottom-1 -right-1 ${medalColor} text-xl"><i class="fa-solid fa-medal"></i></span>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-lg text-slate-900 dark:text-white">${player.name}${badge}</h4>
+                            <p class="text-xs text-slate-400">${player.school} • Khối ${player.grade}</p>
+                        </div>
+                        <div class="py-2 px-4 rounded-2xl bg-slate-100 dark:bg-slate-900/60 inline-block">
+                            <span class="text-lg font-black text-slate-700 dark:text-slate-300">${player.totalScore.toFixed(1)}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold block">TỔNG ĐIỂM (${player.examsCount} BÀI)</span>
+                        </div>
+                    </div>
+                `;
+            };
+
+            podiumEl.innerHTML =
+                renderSlot(top2, 2, 'order-2 md:order-1', false) +
+                renderSlot(top1, 1, 'order-1 md:order-2', true) +
+                renderSlot(top3, 3, 'order-3', false);
+
+            tbodyEl.innerHTML = rawAccounts.map((player, index) => {
+                const rank = index + 1;
+                const isMe = currentUser && String(currentUser.uid) === String(player.uid);
+                const rankColor = rank === 1 ? 'text-orange-500' : rank === 2 ? 'text-slate-400' : rank === 3 ? 'text-amber-700' : 'text-slate-400';
+                const rowHighlight = isMe ? 'bg-orange-500/10' : 'hover:bg-orange-500/5';
+
+                return `
+                    <tr class="${rowHighlight} transition-all">
+                        <td class="py-4 px-6 font-bold ${rankColor}">#${rank}</td>
+                        <td class="py-4 px-6 flex items-center gap-3">
+                            <img src="${player.avatar}" alt="${player.name}" class="w-8 h-8 rounded-full border border-orange-500/60 bg-slate-900 object-cover">
+                            <span class="font-bold text-slate-800 dark:text-slate-200">${player.name}</span>
+                            ${isMe ? '<span class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold">Bạn</span>' : ''}
+                        </td>
+                        <td class="py-4 px-6 text-slate-500 dark:text-slate-400">${player.school} <span class="text-[11px] text-slate-400">(Lớp ${player.grade})</span></td>
+                        <td class="py-4 px-6 text-center font-semibold text-slate-700 dark:text-slate-300">${player.examsCount} bài</td>
+                        <td class="py-4 px-6 text-center text-orange-500 font-bold"><i class="fa-solid fa-fire"></i> ${player.streak} ngày</td>
+                        <td class="py-4 px-6 text-right font-black text-orange-500 text-sm">${player.totalScore.toFixed(1)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Lắng nghe thay đổi từ các tab trình duyệt khác để cập nhật BXH real-time
+        window.addEventListener('storage', (event) => {
+            if (event.key === TKT_ACCOUNTS_KEY) {
+                renderLeaderboard();
+            }
+        });
 
         function openGoogleAccountPicker() {
             // 1. Nếu đã điền GOOGLE_CLIENT_ID -> Mở popup chọn tài khoản Google THẬT của người dùng
@@ -1034,21 +1217,27 @@
             const acc = accounts.find(a => a.uid === uid);
             if (!acc) return;
 
-            currentUser = acc;
-            userStreak = acc.streak;
+            currentUser = normalizeAccountStats(acc);
+            userStreak = currentUser.streak;
             localStorage.setItem(TKT_ACTIVE_UID_KEY, uid);
 
             document.getElementById('auth-buttons')?.classList.add('hidden');
             document.getElementById('user-menu')?.classList.remove('hidden');
-            document.getElementById('nav-username').innerText = acc.name;
-            document.getElementById('nav-avatar').src = acc.avatar;
-            document.getElementById('user-avatar-preview').src = acc.avatar;
-            document.getElementById('profile-fullname').value = acc.name;
-            document.getElementById('nav-streak-count').innerText = acc.streak;
-            document.getElementById('streak-banner-count').innerText = acc.streak;
+            document.getElementById('nav-username').innerText = currentUser.name;
+            document.getElementById('nav-avatar').src = currentUser.avatar;
+            document.getElementById('user-avatar-preview').src = currentUser.avatar;
+            document.getElementById('profile-fullname').value = currentUser.name;
+            document.getElementById('nav-streak-count').innerText = currentUser.streak;
+            document.getElementById('streak-banner-count').innerText = currentUser.streak;
+
+            const gradeSelect = document.getElementById('lb-score-grade');
+            const schoolInput = document.getElementById('lb-score-school');
+            if (gradeSelect) gradeSelect.value = currentUser.grade;
+            if (schoolInput) schoolInput.value = currentUser.school;
 
             closeGoogleAccountPicker();
-            showToast(`Đã đăng nhập: ${acc.name} (${acc.email})`, "success");
+            renderLeaderboard();
+            showToast(`Đã đăng nhập: ${currentUser.name} (${currentUser.email})`, "success");
         }
 
         function handleAddGoogleAccount(e) {
@@ -1107,6 +1296,7 @@
             if (bannerStreak) bannerStreak.innerText = '0';
 
             switchMainTab('home');
+            renderLeaderboard();
             showToast("Đã đăng xuất", "info");
         }
 
@@ -1159,6 +1349,7 @@
                 const acc = getSavedAccounts().find(a => a.uid === savedUid);
                 if (acc) selectGoogleAccount(savedUid);
             }
+            renderLeaderboard();
         })();
 
         // ==================== CHUYỂN TAB CHÍNH ====================
@@ -1170,6 +1361,10 @@
             const target = document.getElementById('tab-' + tabId);
             if (target) {
                 target.classList.remove('hidden');
+            }
+
+            if (tabId === 'leaderboard') {
+                renderLeaderboard();
             }
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
