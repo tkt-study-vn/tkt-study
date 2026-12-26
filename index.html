@@ -283,7 +283,7 @@
                             <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white line-clamp-2">Khóa Học Tin Học Lớp 10</h3>
                             <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Trọn bộ lý thuyết Kiến thức Máy tính, Thuật toán và Lập trình Python cơ bản theo SGK GDPT 2018.</p>
                         </div>
-                        <button onclick="handleBuyCourse('Khóa Học Tin Học Lớp 10', '299.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <button id="buy-btn-tin10" onclick="handleBuyCourse('tin10', 'Khóa Học Tin Học Lớp 10', '299.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-cart-shopping"></i> Mua Ngay (299.000đ)
                         </button>
                     </div>
@@ -309,7 +309,7 @@
                             <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white line-clamp-2">Khóa Học Tin Học Lớp 11</h3>
                             <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Hệ thống hóa kiến thức Kiến trúc máy tính, Hệ quản trị CSDL, SQL và Thiết kế web căn bản.</p>
                         </div>
-                        <button onclick="handleBuyCourse('Khóa Học Tin Học Lớp 11', '349.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <button id="buy-btn-tin11" onclick="handleBuyCourse('tin11', 'Khóa Học Tin Học Lớp 11', '349.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-cart-shopping"></i> Mua Ngay (349.000đ)
                         </button>
                     </div>
@@ -336,11 +336,13 @@
                             <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white line-clamp-2">Khóa Học Tin Học THPT QG</h3>
                             <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Tổng ôn chuyên sâu toàn bộ chương trình 10-11-12, luyện giải đề trắc nghiệm chuẩn cấu trúc Bộ GD&ĐT.</p>
                         </div>
-                        <button onclick="handleBuyCourse('Khóa Học Tin Học THPT QG', '499.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <button id="buy-btn-thptqg" onclick="handleBuyCourse('thptqg', 'Khóa Học Tin Học THPT QG', '499.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-cart-shopping"></i> Mua Ngay (499.000đ)
                         </button>
                     </div>
                 </div>
+                <!-- Danh sách khóa học đã đăng ký (Render động theo tài khoản đang đăng nhập) -->
+                <div id="study-courses-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
             </div>
         </div>
 
@@ -600,80 +602,114 @@
                     <p class="text-slate-500 dark:text-slate-400 text-xs">Quản lý tài khoản cá nhân, chuỗi ngày học và cập nhật thông tin</p>
                 </div>
 
-                <!-- STREAK DUOLINGO BANNER -->
-                <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl orange-glow flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="flex items-center gap-5">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-inner">
-                            🔥
-                        </div>
-                        <div class="space-y-1 text-center md:text-left">
-                            <div class="flex items-center justify-center md:justify-start gap-2">
-                                <span class="px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">Tích Cực Mỗi Ngày</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-3xl font-heading font-black">Chuỗi <span id="streak-banner-count">5</span> Ngày Học Liên Tiếp!</h3>
-                            <p class="text-xs sm:text-sm text-white/90">Bạn đang giữ phong độ rất tốt! Học ít nhất 1 bài học mỗi ngày để duy trì ngọn lửa.</p>
-                        </div>
+                <!-- Khi CHƯA đăng nhập: chỉ hiện thông báo yêu cầu đăng nhập, không hiện thông tin hồ sơ -->
+                <div id="dashboard-guest-view" class="max-w-xl mx-auto bg-white dark:bg-slate-800 rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-slate-700 shadow-sm text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-100 dark:bg-orange-950/50 text-orange-500 flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-user-lock"></i>
                     </div>
-
-                    <!-- Week Calendar Check-in -->
-                    <div class="flex items-center gap-2 sm:gap-3 bg-black/20 p-3 rounded-2xl backdrop-blur-sm">
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">T2</div>
-                            <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">T3</div>
-                            <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">T4</div>
-                            <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">T5</div>
-                            <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">T6</div>
-                            <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">T7</div>
-                            <div class="w-8 h-8 rounded-xl bg-white/20 border border-white/40 flex items-center justify-center text-xs font-bold">Hôm nay</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-[10px] opacity-80 font-bold mb-1">CN</div>
-                            <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/20 opacity-40 flex items-center justify-center text-xs">--</div>
-                        </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Bạn chưa đăng nhập</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Vui lòng đăng nhập tài khoản Google để xem và cập nhật thông tin hồ sơ cá nhân cũng như chuỗi ngày học của bạn.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="openAuthModal()" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập Ngay
+                        </button>
+                        <button type="button" onclick="switchMainTab('home')" class="px-6 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:opacity-90 transition-all">
+                            Về Trang Chủ
+                        </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm text-center space-y-6">
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Ảnh Đại Diện</h3>
-                        <div class="relative w-36 h-36 mx-auto">
-                            <img id="user-avatar-preview" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mai" alt="Avatar" class="w-36 h-36 rounded-full object-cover border-4 border-orange-500 shadow-lg bg-slate-100 dark:bg-slate-900">
-                            <label for="avatar-input" class="absolute bottom-1 right-1 w-11 h-11 rounded-full orange-gradient text-white flex items-center justify-center cursor-pointer hover:scale-110 shadow-md transition-all">
-                                <i class="fa-solid fa-camera text-sm"></i>
-                            </label>
-                            <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                <!-- Khi ĐÃ đăng nhập: hiển thị đầy đủ thông tin hồ sơ học sinh -->
+                <div id="dashboard-authenticated-view" class="hidden space-y-10">
+                    <!-- STREAK DUOLINGO BANNER -->
+                    <div class="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl orange-glow flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center gap-5">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-inner">
+                                🔥
+                            </div>
+                            <div class="space-y-1 text-center md:text-left">
+                                <div class="flex items-center justify-center md:justify-start gap-2">
+                                    <span class="px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">Tích Cực Mỗi Ngày</span>
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-heading font-black">Chuỗi <span id="streak-banner-count">5</span> Ngày Học Liên Tiếp!</h3>
+                                <p class="text-xs sm:text-sm text-white/90">Bạn đang giữ phong độ rất tốt! Học ít nhất 1 bài học mỗi ngày để duy trì ngọn lửa.</p>
+                            </div>
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Bấm biểu tượng máy ảnh để tải ảnh từ máy tính</p>
+
+                        <!-- Week Calendar Check-in -->
+                        <div class="flex items-center gap-2 sm:gap-3 bg-black/20 p-3 rounded-2xl backdrop-blur-sm">
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">T2</div>
+                                <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">T3</div>
+                                <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">T4</div>
+                                <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">T5</div>
+                                <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">T6</div>
+                                <div class="w-8 h-8 rounded-xl bg-white text-orange-600 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">T7</div>
+                                <div class="w-8 h-8 rounded-xl bg-white/20 border border-white/40 flex items-center justify-center text-xs font-bold">Hôm nay</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-[10px] opacity-80 font-bold mb-1">CN</div>
+                                <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/20 opacity-40 flex items-center justify-center text-xs">--</div>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-6">
-                        <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Cập Nhật Thông Tin</h3>
-                        <form onsubmit="saveProfileChanges(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Họ và tên</label>
-                                <input type="text" id="profile-fullname" value="Nguyễn Thị Mai" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm text-center space-y-6">
+                            <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Ảnh Đại Diện</h3>
+                            <div class="relative w-36 h-36 mx-auto">
+                                <img id="user-avatar-preview" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mai" alt="Avatar" class="w-36 h-36 rounded-full object-cover border-4 border-orange-500 shadow-lg bg-slate-100 dark:bg-slate-900">
+                                <label for="avatar-input" class="absolute bottom-1 right-1 w-11 h-11 rounded-full orange-gradient text-white flex items-center justify-center cursor-pointer hover:scale-110 shadow-md transition-all">
+                                    <i class="fa-solid fa-camera text-sm"></i>
+                                </label>
+                                <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
                             </div>
-                            <div class="sm:col-span-2 flex justify-end pt-2">
-                                <button type="submit" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
-                                    Lưu Thay Đổi
-                                </button>
-                            </div>
-                        </form>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm biểu tượng máy ảnh để tải ảnh từ máy tính</p>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-6">
+                            <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Cập Nhật Thông Tin</h3>
+                            <form onsubmit="saveProfileChanges(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Họ và tên</label>
+                                    <input type="text" id="profile-fullname" value="Nguyễn Thị Mai" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Khối lớp</label>
+                                    <select id="profile-grade" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
+                                        <option value="10">Lớp 10</option>
+                                        <option value="11">Lớp 11</option>
+                                        <option value="12" selected>Lớp 12</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Trường THPT</label>
+                                    <input type="text" id="profile-school" value="Học sinh TKT Study" placeholder="Nhập tên trường của bạn..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-orange-500">
+                                </div>
+                                <div class="sm:col-span-2 flex justify-end pt-2">
+                                    <button type="submit" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
+                                        Lưu Thay Đổi
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -899,6 +935,76 @@
                 correct: 0
             }
         ];
+
+        const QUIZ_BANK_BY_MODE = {
+            tin10: {
+                title: 'Danh Sách Đề Thi - Tin Học Lớp 10',
+                metaBadge: 'Thời gian làm bài: 45 phút',
+                grade: '10',
+                exams: [
+                    { id: 't10-01', name: 'Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản', info: '40 Câu hỏi | Thời gian: 45 Phút' },
+                    { id: 't10-02', name: 'Đề Thi Số 02 - Thuật Toán & Lập Trình Python Cơ Bản', info: '40 Câu hỏi | Thời gian: 45 Phút' }
+                ]
+            },
+            tin11: {
+                title: 'Danh Sách Đề Thi - Tin Học Lớp 11',
+                metaBadge: 'Thời gian làm bài: 45 phút',
+                grade: '11',
+                exams: [
+                    { id: 't11-01', name: 'Đề Thi Số 01 - Kiến Trúc Máy Tính & Hệ Quản Trị CSDL', info: '40 Câu hỏi | Thời gian: 45 Phút' },
+                    { id: 't11-02', name: 'Đề Thi Số 02 - SQL, Mạng Máy Tính & Thiết Kế Web', info: '40 Câu hỏi | Thời gian: 45 Phút' }
+                ]
+            },
+            'tin12-thptqg:chinhthuc': {
+                title: 'Danh Sách Đề Thi - Đề Thi Chính Thức THPT QG',
+                metaBadge: 'Thời gian làm bài: 50 phút',
+                grade: '12',
+                exams: [
+                    { id: 'qg-ct-01', name: 'Đề Thi Chính Thức Số 01 - Cấu Trúc Đề Chuẩn Bộ GD&ĐT', info: '40 Câu hỏi | Thời gian: 50 Phút' },
+                    { id: 'qg-ct-02', name: 'Đề Thi Chính Thức Số 02 - Tổng Hợp Lớp 10, 11 & 12', info: '40 Câu hỏi | Thời gian: 50 Phút' }
+                ]
+            },
+            'tin12-thptqg:thithu': {
+                title: 'Danh Sách Đề Thi - Đề Thi Thử TKT Study',
+                metaBadge: 'Thời gian làm bài: 50 phút',
+                grade: '12',
+                exams: [
+                    { id: 'qg-tt-01', name: 'Đề Thi Thử TKT Study Số 01 - Chuyên Đề Vận Dụng Cao', info: '40 Câu hỏi | Thời gian: 50 Phút' },
+                    { id: 'qg-tt-02', name: 'Đề Thi Thử TKT Study Số 02 - Bứt Phá Điểm 9+ Tin Học', info: '40 Câu hỏi | Thời gian: 50 Phút' }
+                ]
+            }
+        };
+
+        let activeQuizCategory = 'tin10';
+        let activeThptSubtab = 'chinhthuc';
+
+        function renderQuizList() {
+            const listContainer = document.getElementById('quiz-list-container');
+            const titleEl = document.getElementById('quiz-content-title');
+            if (!listContainer) return;
+
+            const key = activeQuizCategory === 'tin12-thptqg'
+                ? `tin12-thptqg:${activeThptSubtab}`
+                : activeQuizCategory;
+            const bank = QUIZ_BANK_BY_MODE[key] || QUIZ_BANK_BY_MODE.tin10;
+
+            if (titleEl) titleEl.innerText = bank.title;
+
+            listContainer.innerHTML = bank.exams.map(exam => {
+                const safeName = exam.name.replace(/'/g, "\\'");
+                return `
+                    <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between gap-3 hover:border-orange-500/50 transition-all">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white">${exam.name}</h4>
+                            <p class="text-xs text-slate-400">${exam.info}</p>
+                        </div>
+                        <button type="button" onclick="startExamSimulation('${safeName}', '${bank.grade}')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow hover:opacity-95 transition-all whitespace-nowrap shrink-0">
+                            Vào Thi
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
 
         let currentExamMeta = null;
 
@@ -1181,18 +1287,33 @@
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400">${acc.email}</div>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 text-[10px] font-bold">
-                            🔥 ${acc.streak} ngày
-                        </span>
+                        <span class="text-[11px] font-bold text-orange-500">Chọn</span>
                     </button>
-                `).join('') : '<p class="text-xs text-slate-400 text-center py-2">Chưa có tài khoản nào được lưu trên trình duyệt này.</p>');
+                `).join('') : `
+                    <div class="p-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 text-center text-xs text-slate-400">
+                        Chưa có tài khoản nào được thêm bên dưới.
+                    </div>
+                `);
             }
-
             document.getElementById('google-picker-modal')?.classList.remove('hidden');
         }
 
         function closeGoogleAccountPicker() {
             document.getElementById('google-picker-modal')?.classList.add('hidden');
+        }
+
+        function updateDashboardAuthUI() {
+            const guestView = document.getElementById('dashboard-guest-view');
+            const authView = document.getElementById('dashboard-authenticated-view');
+            if (!guestView || !authView) return;
+
+            if (currentUser) {
+                guestView.classList.add('hidden');
+                authView.classList.remove('hidden');
+            } else {
+                guestView.classList.remove('hidden');
+                authView.classList.add('hidden');
+            }
         }
 
         function selectGoogleAccount(uid) {
@@ -1210,15 +1331,16 @@
             document.getElementById('nav-avatar').src = currentUser.avatar;
             document.getElementById('user-avatar-preview').src = currentUser.avatar;
             document.getElementById('profile-fullname').value = currentUser.name;
+            const gradeSelect = document.getElementById('profile-grade');
+            const schoolInput = document.getElementById('profile-school');
+            if (gradeSelect) gradeSelect.value = currentUser.grade;
+            if (schoolInput) schoolInput.value = currentUser.school;
             document.getElementById('nav-streak-count').innerText = currentUser.streak;
             document.getElementById('streak-banner-count').innerText = currentUser.streak;
 
-            const gradeSelect = document.getElementById('lb-score-grade');
-            const schoolInput = document.getElementById('lb-score-school');
-            if (gradeSelect) gradeSelect.value = currentUser.grade;
-            if (schoolInput) schoolInput.value = currentUser.school;
-
             closeGoogleAccountPicker();
+            updateDashboardAuthUI();
+            updateCoursesAndStudyUI();
             renderLeaderboard();
             showToast(`Đã đăng nhập: ${currentUser.name} (${currentUser.email})`, "success");
         }
@@ -1279,6 +1401,8 @@
             if (bannerStreak) bannerStreak.innerText = '0';
 
             switchMainTab('home');
+            updateDashboardAuthUI();
+            updateCoursesAndStudyUI();
             renderLeaderboard();
             showToast("Đã đăng xuất", "info");
         }
@@ -1309,15 +1433,23 @@
         function saveProfileChanges(e) {
             if (e) e.preventDefault();
             const nameInput = document.getElementById('profile-fullname');
+            const gradeSelect = document.getElementById('profile-grade');
+            const schoolInput = document.getElementById('profile-school');
+
             if (nameInput && nameInput.value.trim() !== "") {
                 const newName = nameInput.value.trim();
+                const newGrade = gradeSelect ? gradeSelect.value : '12';
+                const newSchool = schoolInput && schoolInput.value.trim() !== "" ? schoolInput.value.trim() : 'Học sinh TKT Study';
+
                 document.getElementById('nav-username').innerText = newName;
                 if (currentUser) {
-                    currentUser.name = newName;
                     const accounts = getSavedAccounts();
                     const target = accounts.find(a => String(a.uid).trim() === String(currentUser.uid).trim());
                     if (target) {
                         target.name = newName;
+                        target.grade = newGrade;
+                        target.school = newSchool;
+                        currentUser = normalizeAccountStats(target);
                         saveAccounts(accounts);
                     }
                 }
@@ -1332,6 +1464,8 @@
                 const acc = getSavedAccounts().find(a => a.uid === savedUid);
                 if (acc) selectGoogleAccount(savedUid);
             }
+            updateDashboardAuthUI();
+            renderQuizList();
             renderLeaderboard();
         })();
 
@@ -1352,8 +1486,14 @@
                 target.classList.remove('hidden');
             }
 
+            if (tabId === 'dashboard') {
+                updateDashboardAuthUI();
+            }
             if (tabId === 'leaderboard') {
                 renderLeaderboard();
+            }
+            if (tabId === 'courses' || tabId === 'study') {
+                updateCoursesAndStudyUI();
             }
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -1369,13 +1509,128 @@
         }
 
         // ==================== KHÓA HỌC & VIDEO ====================
-        function handleBuyCourse(courseName, price) {
-            if (!currentUser) {
-                openAuthModal();
-                showToast(`Vui lòng đăng nhập để mua ${courseName}!`, "info");
+        const TKT_COURSES_DATA = [
+            {
+                id: 'tin10',
+                badge: 'Lớp 10',
+                badgeClass: 'bg-orange-500',
+                title: 'Tin Học Lớp 10',
+                desc: 'Xem video bài giảng Kiến thức máy tính & Lập trình Python cơ bản.',
+                price: '299.000đ',
+                lessonTitle: 'Tin Học Lớp 10 - Bài 1: Thông tin và Xử lý thông tin',
+                lessonMeta: '45 Bài Giảng',
+                image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=60'
+            },
+            {
+                id: 'tin11',
+                badge: 'Lớp 11',
+                badgeClass: 'bg-blue-500',
+                title: 'Tin Học Lớp 11',
+                desc: 'Xem video lý thuyết CSDL SQL, Mạng máy tính & Thiết kế web.',
+                price: '349.000đ',
+                lessonTitle: 'Tin Học Lớp 11 - Bài 1: Khái niệm Hệ quản trị CSDL',
+                lessonMeta: '50 Bài Giảng',
+                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60'
+            },
+            {
+                id: 'thptqg',
+                badge: 'THPT QG',
+                badgeClass: 'bg-purple-600',
+                title: 'Tin Học THPT QG',
+                desc: 'Kho video tổng ôn toàn bộ kiến thức 10-11-12 trọng tâm thi QG.',
+                price: '499.000đ',
+                lessonTitle: 'Tin Học THPT QG - Bài 1: Chuyên đề Tổng ôn Cấu trúc máy tính',
+                lessonMeta: '80 Bài Giảng',
+                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60'
+            }
+        ];
+
+        function getEnrolledCourses(user) {
+            if (!user) return [];
+            return Array.isArray(user.enrolledCourses) ? user.enrolledCourses : [];
+        }
+
+        function updateCoursesAndStudyUI() {
+            const enrolled = getEnrolledCourses(currentUser);
+
+            // 1. Cập nhật nút ở tab Khóa học
+            TKT_COURSES_DATA.forEach(course => {
+                const btn = document.getElementById('buy-btn-' + course.id);
+                if (!btn) return;
+                if (currentUser && enrolled.includes(course.id)) {
+                    btn.className = 'w-full py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-all flex items-center justify-center gap-2';
+                    btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã Đăng Ký - Vào Học`;
+                } else {
+                    btn.className = 'w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2';
+                    btn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Mua Ngay (${course.price})`;
+                }
+            });
+
+            // 2. Render danh sách khóa học ĐÃ ĐĂNG KÝ ở tab Vào học
+            const studyGrid = document.getElementById('study-courses-grid');
+            if (!studyGrid) return;
+
+            const myCourses = TKT_COURSES_DATA.filter(c => enrolled.includes(c.id));
+            if (myCourses.length === 0) {
+                studyGrid.innerHTML = `
+                    <div class="md:col-span-3 bg-white dark:bg-slate-800 rounded-3xl p-10 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-2xl bg-orange-100 dark:bg-orange-950/50 text-orange-500 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 dark:text-white">Bạn chưa đăng ký khóa học nào</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                            Chỉ những khóa học bạn đã đăng ký thành công ở mục <strong>Khóa học</strong> mới hiển thị nội dung bài giảng tại đây.
+                        </p>
+                        <button onclick="switchMainTab('courses')" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Đi Đến Mục Khóa Học
+                        </button>
+                    </div>
+                `;
                 return;
             }
-            showToast(`Đã thêm ${courseName} (${price}) vào giỏ hàng!`, 'success');
+
+            studyGrid.innerHTML = myCourses.map(course => `
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all space-y-4">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer" onclick="playLessonVideo('${course.id}', '${course.lessonTitle}', '${course.lessonMeta}')">
+                        <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover group-hover:scale-105 transition-all">
+                        <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center group-hover:bg-slate-950/20 transition-all">
+                            <div class="w-14 h-14 rounded-full orange-gradient text-white flex items-center justify-center orange-glow">
+                                <i class="fa-solid fa-play ml-1 text-lg"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full ${course.badgeClass} text-white text-[11px] font-bold">${course.badge}</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">${course.title}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${course.desc}</p>
+                    <button onclick="playLessonVideo('${course.id}', '${course.lessonTitle}', '${course.lessonMeta}')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-play"></i> Vào Học Ngay
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleBuyCourse(courseId, courseName, price) {
+            if (!currentUser) {
+                openAuthModal();
+                showToast(`Vui lòng đăng nhập để đăng ký ${courseName}!`, "info");
+                return;
+            }
+
+            const accounts = getSavedAccounts();
+            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
+            if (idx === -1) return;
+
+            const enrolled = getEnrolledCourses(accounts[idx]);
+            if (enrolled.includes(courseId)) {
+                switchMainTab('study');
+                return;
+            }
+
+            accounts[idx].enrolledCourses = [...enrolled, courseId];
+            currentUser = normalizeAccountStats(accounts[idx]);
+            saveAccounts(accounts);
+            updateCoursesAndStudyUI();
+            showToast(`Đăng ký thành công ${courseName} (${price})! Đã mở khóa trong mục Vào học.`, 'success');
         }
 
         function switchCourseClass(classId) {
@@ -1391,10 +1646,16 @@
             showToast('Đang hiển thị khóa học: ' + (classId === 'thptqg' ? 'THPT QG' : 'Lớp ' + classId), 'info');
         }
 
-        function playLessonVideo(title, meta) {
+        function playLessonVideo(courseId, title, meta) {
             if (!currentUser) {
                 openAuthModal();
                 showToast("Vui lòng đăng nhập để xem bài giảng và vào học!", "info");
+                return;
+            }
+            const enrolled = getEnrolledCourses(currentUser);
+            if (!enrolled.includes(courseId)) {
+                switchMainTab('courses');
+                showToast("Bạn chưa đăng ký khóa học này! Vui lòng đăng ký ở mục Khóa học.", "info");
                 return;
             }
             switchMainTab('courses');
@@ -1415,6 +1676,7 @@
 
         // ==================== THI THỬ ====================
         function switchQuizCategory(category) {
+            activeQuizCategory = category;
             ['tin10', 'tin11', 'tin12-thptqg'].forEach(id => {
                 const btn = document.getElementById('quiz-cat-' + id);
                 if (!btn) return;
@@ -1426,20 +1688,16 @@
             });
 
             const subtabs = document.getElementById('thptqg-subtabs');
-            const titleEl = document.getElementById('quiz-content-title');
             if (category === 'tin12-thptqg') {
                 subtabs?.classList.remove('hidden');
-                if (titleEl) titleEl.innerText = 'Danh Sách Đề Thi - Lớp 12 & THPT QG';
-            } else if (category === 'tin11') {
-                subtabs?.classList.add('hidden');
-                if (titleEl) titleEl.innerText = 'Danh Sách Đề Thi - Tin Học Lớp 11';
             } else {
                 subtabs?.classList.add('hidden');
-                if (titleEl) titleEl.innerText = 'Danh Sách Đề Thi - Tin Học Lớp 10';
             }
+            renderQuizList();
         }
 
         function switchThptSubtab(subtab) {
+            activeThptSubtab = subtab;
             const btnChinh = document.getElementById('subtab-chinhthuc');
             const btnThu = document.getElementById('subtab-thithu');
             if (subtab === 'chinhthuc') {
@@ -1449,6 +1707,7 @@
                 if (btnThu) btnThu.className = 'px-6 py-2.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-md transition-all';
                 if (btnChinh) btnChinh.className = 'px-6 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-orange-500 transition-all';
             }
+            renderQuizList();
         }
 
         // ==================== CODE ONLINE ====================
