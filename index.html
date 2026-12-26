@@ -283,8 +283,8 @@
                             <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white line-clamp-2">Khóa Học Tin Học Lớp 10</h3>
                             <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Trọn bộ lý thuyết Kiến thức Máy tính, Thuật toán và Lập trình Python cơ bản theo SGK GDPT 2018.</p>
                         </div>
-                        <button id="enroll-btn-tin10" onclick="enrollCourse('tin10')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-cart-shopping"></i> Đăng Ký Khóa Học (299.000đ)
+                        <button onclick="handleBuyCourse('Khóa Học Tin Học Lớp 10', '299.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-shopping"></i> Mua Ngay (299.000đ)
                         </button>
                     </div>
 
@@ -309,8 +309,8 @@
                             <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white line-clamp-2">Khóa Học Tin Học Lớp 11</h3>
                             <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Hệ thống hóa kiến thức Kiến trúc máy tính, Hệ quản trị CSDL, SQL và Thiết kế web căn bản.</p>
                         </div>
-                        <button id="enroll-btn-tin11" onclick="enrollCourse('tin11')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-cart-shopping"></i> Đăng Ký Khóa Học (349.000đ)
+                        <button onclick="handleBuyCourse('Khóa Học Tin Học Lớp 11', '349.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-shopping"></i> Mua Ngay (349.000đ)
                         </button>
                     </div>
 
@@ -336,8 +336,8 @@
                             <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white line-clamp-2">Khóa Học Tin Học THPT QG</h3>
                             <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Tổng ôn chuyên sâu toàn bộ chương trình 10-11-12, luyện giải đề trắc nghiệm chuẩn cấu trúc Bộ GD&ĐT.</p>
                         </div>
-                        <button id="enroll-btn-thptqg" onclick="enrollCourse('thptqg')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-cart-shopping"></i> Đăng Ký Khóa Học (499.000đ)
+                        <button onclick="handleBuyCourse('Khóa Học Tin Học THPT QG', '499.000đ')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-shopping"></i> Mua Ngay (499.000đ)
                         </button>
                     </div>
                 </div>
@@ -350,11 +350,65 @@
                 <div class="text-center max-w-3xl mx-auto space-y-3">
                     <span class="px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 text-xs font-bold uppercase tracking-wider">Không Gian Học Tập</span>
                     <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white">Vào Học Trực Tuyến</h2>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm">Danh sách các khóa học bạn đã đăng ký và được phép vào học</p>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">Chọn khóa học bạn đã đăng ký để bắt đầu xem video bài giảng và học lý thuyết ngay</p>
                 </div>
 
-                <!-- Chỉ hiển thị các khóa học mà người dùng đã đăng ký -->
-                <div id="enrolled-courses-container" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+                <!-- 3 Khóa học chính trong mục Vào học -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Mục 1: Tin học Lớp 10 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all space-y-4">
+                        <div class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer" onclick="playLessonVideo('Tin Học Lớp 10 - Bài 1: Thông tin và Xử lý thông tin', '45 Bài Giảng')">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=60" alt="Tin 10" class="w-full h-full object-cover group-hover:scale-105 transition-all">
+                            <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center group-hover:bg-slate-950/20 transition-all">
+                                <div class="w-14 h-14 rounded-full orange-gradient text-white flex items-center justify-center orange-glow">
+                                    <i class="fa-solid fa-play ml-1 text-lg"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold">Lớp 10</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Tin Học Lớp 10</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Xem video bài giảng Kiến thức máy tính & Lập trình Python cơ bản.</p>
+                        <button onclick="playLessonVideo('Tin Học Lớp 10 - Bài 1: Thông tin và Xử lý thông tin', '45 Bài Giảng')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i> Vào Học Ngay
+                        </button>
+                    </div>
+
+                    <!-- Mục 2: Tin học Lớp 11 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all space-y-4">
+                        <div class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer" onclick="playLessonVideo('Tin Học Lớp 11 - Bài 1: Khái niệm Hệ quản trị CSDL', '50 Bài Giảng')">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60" alt="Tin 11" class="w-full h-full object-cover group-hover:scale-105 transition-all">
+                            <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center group-hover:bg-slate-950/20 transition-all">
+                                <div class="w-14 h-14 rounded-full orange-gradient text-white flex items-center justify-center orange-glow">
+                                    <i class="fa-solid fa-play ml-1 text-lg"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blue-500 text-white text-[11px] font-bold">Lớp 11</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Tin Học Lớp 11</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Xem video lý thuyết CSDL SQL, Mạng máy tính & Thiết kế web.</p>
+                        <button onclick="playLessonVideo('Tin Học Lớp 11 - Bài 1: Khái niệm Hệ quản trị CSDL', '50 Bài Giảng')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i> Vào Học Ngay
+                        </button>
+                    </div>
+
+                    <!-- Mục 3: Tin học THPT QG -->
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all space-y-4">
+                        <div class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer" onclick="playLessonVideo('Tin Học THPT QG - Bài 1: Chuyên đề Tổng ôn Cấu trúc máy tính', '80 Bài Giảng')">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60" alt="THPT QG" class="w-full h-full object-cover group-hover:scale-105 transition-all">
+                            <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center group-hover:bg-slate-950/20 transition-all">
+                                <div class="w-14 h-14 rounded-full orange-gradient text-white flex items-center justify-center orange-glow">
+                                    <i class="fa-solid fa-play ml-1 text-lg"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-purple-600 text-white text-[11px] font-bold">THPT QG</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Tin Học THPT QG</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Kho video tổng ôn toàn bộ kiến thức 10-11-12 trọng tâm thi QG.</p>
+                        <button onclick="playLessonVideo('Tin Học THPT QG - Bài 1: Chuyên đề Tổng ôn Cấu trúc máy tính', '80 Bài Giảng')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i> Vào Học Ngay
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -482,42 +536,24 @@
                                 </tr>
                             </thead>
                             <tbody id="leaderboard-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/60 text-xs"></tbody>
-                    <div id="quiz-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between hover:border-orange-500/50 transition-all">
-                            <div class="space-y-1">
-                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản</h4>
-                                <p class="text-xs text-slate-400">40 Câu hỏi | Thời gian: 45 Phút</p>
-                            </div>
-                            <button onclick="startExamSimulation('Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản', '10')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow whitespace-nowrap">
-                                Vào Thi
-                            </button>
-                        </div>
-                        <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between hover:border-orange-500/50 transition-all">
-                            <div class="space-y-1">
-                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Đề Thi Số 02 - Tổng Ôn Tập Đánh Giá Năng Lực</h4>
-                                <p class="text-xs text-slate-400">40 Câu hỏi | Thời gian: 45 Phút</p>
-                            </div>
-                            <button onclick="startExamSimulation('Đề Thi Số 02 - Tổng Ôn Tập Đánh Giá Năng Lực', '10')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow whitespace-nowrap">
-                                Vào Thi
-                            </button>
-                        </div>
+                        </table>
                     </div>
-                </div>
-
-                <!-- Khung Làm Bài Kiểm Tra Trực Tiếp (Tự động cộng tổng điểm khi nộp bài) -->
-                <div id="active-exam-box" class="hidden bg-white dark:bg-slate-800 rounded-3xl p-8 border-2 border-orange-500 shadow-xl space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700 pb-4">
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-500">Đang Làm Bài Kiểm Tra</span>
-                            <h3 id="exam-modal-title" class="font-heading font-bold text-xl text-slate-900 dark:text-white mt-0.5"></h3>
-                        </div>
-                        <button onclick="cancelExamSimulation()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-xs font-bold hover:opacity-90">
-                            Hủy bài
-                        </button>
-                    </div>
-                    <form id="exam-questions-form" onsubmit="submitExamSimulation(event)" class="space-y-5"></form>
                 </div>
             </div>
+        </div>
+
+        <!-- Khung Làm Bài Kiểm Tra Trực Tiếp (Tự động cộng tổng điểm khi nộp bài) -->
+        <div id="active-exam-box" class="hidden max-w-4xl mx-auto my-8 bg-white dark:bg-slate-800 rounded-3xl p-8 border-2 border-orange-500 shadow-xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700 pb-4">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-orange-500">Đang Làm Bài Kiểm Tra</span>
+                    <h3 id="exam-modal-title" class="font-heading font-bold text-xl text-slate-900 dark:text-white mt-0.5"></h3>
+                </div>
+                <button onclick="cancelExamSimulation()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-xs font-bold hover:opacity-90">
+                    Hủy bài
+                </button>
+            </div>
+            <form id="exam-questions-form" onsubmit="submitExamSimulation(event)" class="space-y-5"></form>
         </div>
 
         <!-- ==================== TAB 4: CODE PLAYGROUND ==================== -->
@@ -539,6 +575,7 @@
                             <i class="fa-solid fa-c text-base"></i> C++ Online
                         </button>
                         <button onclick="switchPlaygroundLang('html')" id="lang-btn-html" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2">
+
                             <i class="fa-brands fa-html5 text-base"></i> HTML/CSS
                         </button>
                     </div>
@@ -705,7 +742,7 @@
         </div>
     </div>
 
-            <!-- Footer -->
+    <!-- Footer -->
     <footer class="bg-slate-900 text-slate-400 py-14 mt-16 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div class="space-y-4">
@@ -743,96 +780,6 @@
             <p>© 2026 TKT Study Academy. All rights reserved.</p>
         </div>
     </footer>
-
-    <!-- COURSE PAYMENT MODAL (Bên trái: QR & Tài khoản MB | Bên phải: Hướng dẫn chuyển khoản & Ghi chú) -->
-    <div id="course-payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 relative max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeCoursePaymentModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-all">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-
-            <div class="pr-10 space-y-1 border-b border-slate-100 dark:border-slate-800 pb-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[11px] font-bold">
-                    <i class="fa-solid fa-shield-halved"></i> Xác Nhận Đăng Ký Khóa Học
-                </span>
-                <h3 id="pay-modal-course-title" class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white"></h3>
-                <p id="pay-modal-course-subtitle" class="text-xs text-slate-500 dark:text-slate-400"></p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-                <!-- CỘT TRÁI: Mã QR & Thông tin tài khoản MB Bank -->
-                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-2">
-                            <i class="fa-solid fa-qrcode text-base"></i> Mã QR MB Bank
-                        </span>
-                        <span id="pay-modal-amount" class="px-3 py-1 rounded-xl orange-gradient text-white font-heading font-black text-xs orange-glow"></span>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-3 border border-slate-200 flex items-center justify-center shadow-inner">
-                        <img id="pay-modal-qr-img" src="./mb-qr-do-duc-duy.jpg" onerror="this.onerror=null;this.src='https://placehold.co/360x480/e0f2fe/0f172a?text=QR+MB+BANK+0869009241';" alt="Mã QR MB Bank Đỗ Đức Duy" class="w-full max-w-[250px] h-auto rounded-xl object-contain">
-                    </div>
-
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-500 dark:text-slate-400">Ngân hàng:</span>
-                            <span class="font-bold text-slate-900 dark:text-white">MB Bank (TMCP Quân Đội - VietQR)</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-slate-500 dark:text-slate-400">Chủ tài khoản:</span>
-                            <span class="font-bold text-slate-900 dark:text-white">ĐỖ ĐỨC DUY</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-                            <span class="text-slate-500 dark:text-slate-400">Số tài khoản:</span>
-                            <div class="flex items-center gap-2">
-                                <span id="pay-account-number" class="font-mono font-black text-sm text-orange-600 dark:text-orange-400">0869009241</span>
-                                <button type="button" onclick="copyPaymentText('0869009241', 'Đã sao chép số tài khoản 0869009241!')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-orange-500 hover:text-white text-slate-700 dark:text-slate-200 text-[11px] font-bold transition-all">
-                                    <i class="fa-regular fa-copy"></i> Copy
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CỘT PHẢI: Cách chuyển khoản & Cách ghi nội dung chuyển khoản -->
-                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400 flex items-center gap-2">
-                        <i class="fa-solid fa-file-invoice-dollar text-base"></i> Cách Chuyển Khoản & Ghi Chú
-                    </div>
-
-                    <ol class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed list-decimal pl-4">
-                        <li>Mở ứng dụng ngân hàng (MB Bank hoặc app ngân hàng bất kỳ hỗ trợ VietQR) và quét <strong>mã QR bên trái</strong> (hoặc chuyển khoản tới STK <strong>0869009241</strong> - <strong>ĐỖ ĐỨC DUY</strong>).</li>
-                        <li>Kiểm tra đúng số tiền khóa học và nhập <strong>chính xác nội dung chuyển khoản</strong> bên dưới để hệ thống xác nhận đúng tài khoản và mã lớp của bạn.</li>
-                        <li>Sau khi chuyển khoản xong, bấm nút <strong>"Tôi Đã Chuyển Khoản"</strong> để kích hoạt khóa học vào mục <strong>Vào học</strong>.</li>
-                    </ol>
-
-                    <div class="bg-amber-50 dark:bg-amber-950/35 border border-amber-300/80 dark:border-amber-700/70 rounded-2xl p-4 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wide text-amber-800 dark:text-amber-300">
-                                Nội dung chuyển khoản / Ghi chú bắt buộc:
-                            </span>
-                            <button type="button" onclick="copyTransferMemo()" class="px-3 py-1 rounded-xl orange-gradient text-white text-[11px] font-bold orange-glow hover:opacity-95 transition-all flex items-center gap-1.5 shrink-0">
-                                <i class="fa-regular fa-copy"></i> Sao chép ghi chú
-                            </button>
-                        </div>
-                        <div id="pay-transfer-memo" class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-mono text-xs font-bold text-slate-900 dark:text-amber-200 break-all select-all"></div>
-                        <p class="text-[11px] text-amber-800/90 dark:text-amber-300/90">
-                            Cấu trúc: <code class="font-bold">TKT [tên tài khoản] [gmail] [T10 / T11 / T12]</code>
-                        </p>
-                    </div>
-
-                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
-                        <button type="button" onclick="closeCoursePaymentModal()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
-                            Để sau
-                        </button>
-                        <button type="button" onclick="confirmCoursePayment()" class="w-full sm:w-auto px-6 py-3 rounded-2xl orange-gradient text-white text-xs font-bold orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-circle-check"></i> Tôi Đã Chuyển Khoản
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- JavaScript code -->
     <script>
@@ -905,257 +852,14 @@
         function normalizeAccountStats(acc) {
             const examsCount = Number(acc.examsCount || 0);
             const totalScore = Number(Number(acc.totalScore || 0).toFixed(1));
-            const enrolledCourses = Array.isArray(acc.enrolledCourses)
-                ? Array.from(new Set(acc.enrolledCourses.map(c => String(c))))
-                : [];
             return {
                 ...acc,
                 grade: ['10', '11', '12'].includes(String(acc.grade)) ? String(acc.grade) : '12',
                 school: acc.school && acc.school.trim() ? acc.school.trim() : 'Học sinh TKT Study',
                 examsCount,
                 totalScore,
-                streak: Number(acc.streak || 1),
-                enrolledCourses
+                streak: Number(acc.streak || 1)
             };
-        }
-
-        const CATALOG_COURSES = [
-            {
-                id: 'tin10',
-                code: 'T10',
-                title: 'Tin Học Lớp 10',
-                lessonSample: 'Tin Học Lớp 10 - Bài 1: Thông tin và Xử lý thông tin',
-                meta: '45 Bài Giảng',
-                badge: 'Lớp 10',
-                badgeClass: 'bg-orange-500',
-                image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=60',
-                priceLabel: '299.000đ',
-                desc: 'Xem video bài giảng Kiến thức máy tính & Lập trình Python cơ bản.'
-            },
-            {
-                id: 'tin11',
-                code: 'T11',
-                title: 'Tin Học Lớp 11',
-                lessonSample: 'Tin Học Lớp 11 - Bài 1: Khái niệm Hệ quản trị CSDL',
-                meta: '50 Bài Giảng',
-                badge: 'Lớp 11',
-                badgeClass: 'bg-blue-500',
-                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60',
-                priceLabel: '349.000đ',
-                desc: 'Xem video lý thuyết CSDL SQL, Mạng máy tính & Thiết kế web.'
-            },
-            {
-                id: 'thptqg',
-                code: 'T12',
-                title: 'Tin Học THPT QG',
-                lessonSample: 'Tin Học THPT QG - Bài 1: Chuyên đề Tổng ôn Cấu trúc máy tính',
-                meta: '80 Bài Giảng',
-                badge: 'THPT QG',
-                badgeClass: 'bg-purple-600',
-                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60',
-                priceLabel: '499.000đ',
-                desc: 'Kho video tổng ôn toàn bộ kiến thức 10-11-12 trọng tâm thi QG.'
-            }
-        ];
-
-        const MB_PAYMENT_INFO = {
-            bankName: 'MB Bank',
-            accountNumber: '0869009241',
-            accountHolder: 'ĐỖ ĐỨC DUY',
-            qrImage: './mb-qr-do-duc-duy.jpg'
-        };
-
-        let pendingPaymentCourse = null;
-        let currentTransferMemo = '';
-
-        function buildTransferNote(user, course) {
-            const rawName = (user?.name || 'Hoc vien')
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/đ/g, 'd')
-                .replace(/Đ/g, 'D')
-                .trim()
-                .replace(/\s+/g, ' ');
-            const email = (user?.email || 'no-email@gmail.com').trim();
-            const courseCode = course.code || (course.id === 'tin10' ? 'T10' : course.id === 'tin11' ? 'T11' : 'T12');
-            return `TKT ${rawName} ${email} ${courseCode}`.trim();
-        }
-
-        function openCoursePaymentModal(course) {
-            pendingPaymentCourse = course;
-            currentTransferMemo = buildTransferNote(currentUser, course);
-
-            const titleEl = document.getElementById('pay-modal-course-title');
-            const subEl = document.getElementById('pay-modal-course-subtitle');
-            const amountEl = document.getElementById('pay-modal-amount');
-            const memoEl = document.getElementById('pay-transfer-memo');
-            const qrImg = document.getElementById('pay-modal-qr-img');
-
-            if (titleEl) titleEl.innerText = course.title;
-            if (subEl) subEl.innerText = `Tài khoản: ${currentUser.name} (${currentUser.email}) • Mã lớp: ${course.code}`;
-            if (amountEl) amountEl.innerText = course.priceLabel;
-            if (memoEl) memoEl.innerText = currentTransferMemo;
-            if (qrImg) qrImg.src = MB_PAYMENT_INFO.qrImage;
-
-            document.getElementById('course-payment-modal')?.classList.remove('hidden');
-        }
-
-        function closeCoursePaymentModal() {
-            pendingPaymentCourse = null;
-            document.getElementById('course-payment-modal')?.classList.add('hidden');
-        }
-
-        function copyPaymentText(text, successMsg) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMsg || 'Đã sao chép!', 'success');
-            } catch (e) {
-                showToast('Không thể sao chép tự động, vui lòng bôi đen copy.', 'info');
-            }
-            document.body.removeChild(temp);
-        }
-
-        function copyTransferMemo() {
-            if (!currentTransferMemo) return;
-            copyPaymentText(currentTransferMemo, `Đã sao chép ghi chú: ${currentTransferMemo}`);
-        }
-
-        function confirmCoursePayment() {
-            const course = pendingPaymentCourse;
-            if (!course || !currentUser) return;
-
-            const accounts = getSavedAccounts();
-            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
-            if (idx === -1) return;
-
-            const normalized = normalizeAccountStats(accounts[idx]);
-            if (!normalized.enrolledCourses.includes(course.id)) {
-                normalized.enrolledCourses.push(course.id);
-            }
-            const paymentLogs = Array.isArray(normalized.paymentLogs) ? normalized.paymentLogs : [];
-            paymentLogs.push({
-                courseId: course.id,
-                courseCode: course.code,
-                courseTitle: course.title,
-                amount: course.priceLabel,
-                memo: currentTransferMemo,
-                accountNumber: MB_PAYMENT_INFO.accountNumber,
-                accountHolder: MB_PAYMENT_INFO.accountHolder,
-                paidAt: new Date().toISOString()
-            });
-
-            normalized.paymentLogs = paymentLogs;
-            accounts[idx] = normalized;
-            currentUser = normalized;
-            saveAccounts(accounts);
-            closeCoursePaymentModal();
-            refreshCourseAccessUI();
-            showToast(`Đã xác nhận đăng ký "${course.title}" (${course.code})! Khóa học đã mở trong mục Vào học.`, 'success');
-        }
-
-        function getEnrolledCourseIds() {
-            if (!currentUser) return [];
-            return normalizeAccountStats(currentUser).enrolledCourses;
-        }
-
-        function enrollCourse(courseId) {
-            const course = CATALOG_COURSES.find(c => c.id === courseId);
-            if (!course) return;
-
-            if (!currentUser) {
-                openAuthModal();
-                showToast("Vui lòng đăng nhập Google để đăng ký và tự động điền tên + Gmail vào nội dung chuyển khoản!", "info");
-                return;
-            }
-
-            const enrolledIds = getEnrolledCourseIds();
-            if (enrolledIds.includes(courseId)) {
-                refreshCourseAccessUI();
-                switchMainTab('study');
-                showToast(`Bạn đã đăng ký "${course.title}" rồi.`, "info");
-                return;
-            }
-
-            openCoursePaymentModal(course);
-        }
-
-        function refreshCourseAccessUI() {
-            const enrolledIds = getEnrolledCourseIds();
-
-            // Cập nhật trạng thái nút ở tab Khóa học
-            CATALOG_COURSES.forEach(course => {
-                const btn = document.getElementById('enroll-btn-' + course.id);
-                if (!btn) return;
-                if (enrolledIds.includes(course.id)) {
-                    btn.className = 'w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all flex items-center justify-center gap-2';
-                    btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã Đăng Ký • Vào Học Ngay`;
-                    btn.onclick = () => switchMainTab('study');
-                } else {
-                    btn.className = 'w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2';
-                    btn.innerHTML = `<i class="fa-solid fa-cart-shopping"></i> Đăng Ký Khóa Học (${course.priceLabel})`;
-                    btn.onclick = () => enrollCourse(course.id);
-                }
-            });
-
-            // Cập nhật danh sách khóa học được phép học ở tab Vào học
-            const studyContainer = document.getElementById('enrolled-courses-container');
-            if (!studyContainer) return;
-
-            if (!currentUser) {
-                studyContainer.innerHTML = `
-                    <div class="md:col-span-3 bg-white dark:bg-slate-800 rounded-3xl p-10 border border-slate-200 dark:border-slate-700 text-center space-y-4">
-                        <div class="w-14 h-14 rounded-2xl bg-orange-100 dark:bg-orange-950/50 text-orange-500 flex items-center justify-center text-2xl mx-auto">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Bạn chưa đăng nhập tài khoản</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">Hãy đăng nhập Google để xem các khóa học bạn đã đăng ký và bắt đầu học.</p>
-                        <button onclick="openAuthModal()" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
-                            Đăng Nhập Ngay
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            const myCourses = CATALOG_COURSES.filter(c => enrolledIds.includes(c.id));
-            if (myCourses.length === 0) {
-                studyContainer.innerHTML = `
-                    <div class="md:col-span-3 bg-white dark:bg-slate-800 rounded-3xl p-10 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-4">
-                        <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-900 text-slate-500 flex items-center justify-center text-2xl mx-auto">
-                            <i class="fa-solid fa-book-bookmark"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Bạn chưa đăng ký khóa học nào</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">Sang mục <strong>Khóa học</strong> để chọn và đăng ký khóa học bạn muốn theo học.</p>
-                        <button onclick="switchMainTab('courses')" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
-                            Khám Phá Khóa Học
-                        </button>
-                    </div>
-                `;
-                return;
-            }
-
-            studyContainer.innerHTML = myCourses.map(course => `
-                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all space-y-4">
-                    <div class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer" onclick="playLessonVideo('${course.lessonSample}', '${course.meta}')">
-                        <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover group-hover:scale-105 transition-all">
-                        <div class="absolute inset-0 bg-slate-950/40 flex items-center justify-center group-hover:bg-slate-950/20 transition-all">
-                            <div class="w-14 h-14 rounded-full orange-gradient text-white flex items-center justify-center orange-glow">
-                                <i class="fa-solid fa-play ml-1 text-lg"></i>
-                            </div>
-                        </div>
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full ${course.badgeClass} text-white text-[11px] font-bold">${course.badge}</span>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">${course.title}</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">${course.desc}</p>
-                    <button onclick="playLessonVideo('${course.lessonSample}', '${course.meta}')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-circle-play"></i> Vào Học Ngay
-                    </button>
-                </div>
-            `).join('');
         }
 
         function setLeaderboardGradeFilter(grade) {
@@ -1515,7 +1219,6 @@
             if (schoolInput) schoolInput.value = currentUser.school;
 
             closeGoogleAccountPicker();
-            refreshCourseAccessUI();
             renderLeaderboard();
             showToast(`Đã đăng nhập: ${currentUser.name} (${currentUser.email})`, "success");
         }
@@ -1576,7 +1279,6 @@
             if (bannerStreak) bannerStreak.innerText = '0';
 
             switchMainTab('home');
-            refreshCourseAccessUI();
             renderLeaderboard();
             showToast("Đã đăng xuất", "info");
         }
@@ -1630,12 +1332,17 @@
                 const acc = getSavedAccounts().find(a => a.uid === savedUid);
                 if (acc) selectGoogleAccount(savedUid);
             }
-            refreshCourseAccessUI();
             renderLeaderboard();
         })();
 
         // ==================== CHUYỂN TAB CHÍNH ====================
         function switchMainTab(tabId) {
+            if (tabId === 'study' && !currentUser) {
+                openAuthModal();
+                showToast("Vui lòng đăng nhập để truy cập mục Vào học!", "info");
+                return;
+            }
+
             document.querySelectorAll('.tab-content').forEach(el => {
                 el.classList.add('hidden');
             });
@@ -1647,8 +1354,6 @@
 
             if (tabId === 'leaderboard') {
                 renderLeaderboard();
-            } else if (tabId === 'study' || tabId === 'courses') {
-                refreshCourseAccessUI();
             }
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -1664,6 +1369,15 @@
         }
 
         // ==================== KHÓA HỌC & VIDEO ====================
+        function handleBuyCourse(courseName, price) {
+            if (!currentUser) {
+                openAuthModal();
+                showToast(`Vui lòng đăng nhập để mua ${courseName}!`, "info");
+                return;
+            }
+            showToast(`Đã thêm ${courseName} (${price}) vào giỏ hàng!`, 'success');
+        }
+
         function switchCourseClass(classId) {
             ['10', '11', 'thptqg'].forEach(id => {
                 const btn = document.getElementById('course-tab-' + id);
@@ -1680,7 +1394,7 @@
         function playLessonVideo(title, meta) {
             if (!currentUser) {
                 openAuthModal();
-                showToast("Vui lòng đăng nhập tài khoản đã đăng ký khóa học để xem bài giảng!", "info");
+                showToast("Vui lòng đăng nhập để xem bài giảng và vào học!", "info");
                 return;
             }
             switchMainTab('courses');
