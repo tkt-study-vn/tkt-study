@@ -1606,9 +1606,11 @@
         function openPaymentModal(courseId, courseName, price) {
             pendingPaymentCourse = { courseId, courseName, price };
 
+            const modal = document.getElementById('payment-modal');
             const nameEl = document.getElementById('pay-course-name');
             const priceEl = document.getElementById('pay-course-price');
             const noteEl = document.getElementById('pay-transfer-note');
+
             if (nameEl) nameEl.innerText = courseName;
             if (priceEl) priceEl.innerText = price;
 
@@ -1619,91 +1621,18 @@
                 noteEl.innerText = `TKT ${safeName} ${safeEmail} ${shortTag}`.trim();
             }
 
-            document.getElementById('payment-modal')?.classList.remove('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
         }
 
         function closePaymentModal() {
             pendingPaymentCourse = null;
-            document.getElementById('payment-modal')?.classList.add('hidden');
-        }
-
-        function copyPaymentText(text, label) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            temp.setAttribute('readonly', '');
-            temp.style.position = 'fixed';
-            temp.style.left = '-9999px';
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Đã sao chép ${label}: ${text}`, 'success');
-            } catch (e) {
-                showToast(`Không thể sao chép ${label}, vui lòng copy thủ công.`, 'info');
-            }
-            document.body.removeChild(temp);
-        }
-
-        function confirmPaymentEnrollment() {
-            if (!currentUser || !pendingPaymentCourse) return;
-
-            const { courseId, courseName, price } = pendingPaymentCourse;
-            const accounts = getSavedAccounts();
-            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
-            if (idx === -1) return;
-
-            const enrolled = getEnrolledCourses(accounts[idx]);
-            if (!enrolled.includes(courseId)) {
-                accounts[idx].enrolledCourses = [...enrolled, courseId];
-                currentUser = normalizeAccountStats(accounts[idx]);
-                saveAccounts(accounts);
-            }
-
-            closePaymentModal();
-            updateCoursesAndStudyUI();
-            switchMainTab('study');
-            showToast(`Đã xác nhận thanh toán ${courseName} (${price})! Đã mở khóa trong mục Vào học.`, 'success');
-        }
-
-        function switchCourseClass(classId) {
-            ['10', '11', '12'].forEach(id => {
-                const btn = document.getElementById('course-tab-' + id);
-                if (!btn) return;
-                if (id === classId) {
-                    btn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold orange-gradient text-white orange-glow transition-all';
-                } else {
-                    btn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
-                }
-            });
-
-            const targetCard = document.getElementById('course-card-tin' + classId);
-            if (targetCard) {
-                targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-            showToast('Đang chọn khối: Tin Học Lớp ' + classId, 'info');
-        }
-
-        function playLessonVideo(courseId, title, meta) {
-            if (!currentUser) {
-                openAuthModal();
-                showToast("Vui lòng đăng nhập để xem bài giảng và vào học!", "info");
-                return;
-            }
-            const enrolled = getEnrolledCourses(currentUser);
-            if (!enrolled.includes(courseId)) {
-                switchMainTab('courses');
-                showToast("Nick của bạn chưa đăng ký khóa học này! Vui lòng đăng ký ở mục Khóa học.", "info");
-                return;
-            }
-            switchMainTab('courses');
-            const container = document.getElementById('video-player-container');
-            const titleEl = document.getElementById('video-playing-title');
-            if (titleEl) {
-                titleEl.innerHTML = `<i class="fa-solid fa-circle-play text-orange-500"></i> ${title} <span class="text-xs font-normal text-slate-400 ml-2">(${meta || ''})</span>`;
-            }
-            if (container) {
-                container.classList.remove('hidden');
-                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const modal = document.getElementById('payment-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
             }
         }
 
