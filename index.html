@@ -1696,35 +1696,6 @@
             modal.style.setProperty('visibility', 'visible', 'important');
         }
 
-        function openPaymentModal(courseId, courseName, price) {
-            pendingPaymentCourse = { courseId, courseName, price };
-
-            const nameEl = document.getElementById('pay-course-name');
-            const priceEl = document.getElementById('pay-course-price');
-            const noteEl = document.getElementById('pay-transfer-note');
-            const accEl = document.getElementById('pay-account-number');
-
-            if (nameEl) nameEl.innerText = courseName;
-            if (priceEl) priceEl.innerText = price;
-            if (accEl) accEl.innerText = '0869009241';
-
-            const shortTag = courseId === 'tin10' ? 'T10' : courseId === 'tin11' ? 'T11' : 'T12';
-            const safeName = (currentUser?.name || 'HocVien').replace(/\s+/g, ' ').trim();
-            const safeEmail = (currentUser?.email || '').trim();
-            if (noteEl) {
-                noteEl.innerText = `TKT ${safeName} ${safeEmail} ${shortTag}`.trim();
-            }
-
-            const modal = document.getElementById('payment-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.style.setProperty('display', 'flex', 'important');
-                modal.style.setProperty('z-index', '9999', 'important');
-                modal.style.setProperty('opacity', '1', 'important');
-                modal.style.setProperty('visibility', 'visible', 'important');
-            }
-        }
-
         function closePaymentPage() {
             closePaymentModal();
         }
