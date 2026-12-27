@@ -1598,6 +1598,7 @@
                 switchMainTab('study');
                 return;
             }
+            showToast(`Đang mở trang thanh toán: ${courseName}`, "info");
             openPaymentModal(courseId, courseName, price);
         }
 
@@ -1624,6 +1625,9 @@
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.style.setProperty('display', 'flex', 'important');
+                modal.style.setProperty('z-index', '9999', 'important');
+                modal.style.setProperty('opacity', '1', 'important');
+                modal.style.setProperty('visibility', 'visible', 'important');
             }
         }
 
