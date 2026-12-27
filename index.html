@@ -1598,8 +1598,102 @@
                 switchMainTab('study');
                 return;
             }
-            showToast(`Đang mở trang thanh toán: ${courseName}`, "info");
             openPaymentModal(courseId, courseName, price);
+        }
+
+        function ensurePaymentModalExists() {
+            let modal = document.getElementById('payment-modal');
+            if (modal) return modal;
+
+            modal = document.createElement('div');
+            modal.id = 'payment-modal';
+            modal.className = 'fixed inset-0 z-[9999] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 relative max-h-[90vh] overflow-y-auto">
+                    <button type="button" onclick="closePaymentModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                    <div class="text-center space-y-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div class="w-12 h-12 rounded-2xl orange-gradient flex items-center justify-center text-white text-xl mx-auto orange-glow">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl text-slate-900 dark:text-white">Thanh Toán Khóa Học</h3>
+                        <p id="pay-course-name" class="text-xs font-bold text-orange-500">Khóa Học Tin Học</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-3.5 text-xs">
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-700">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Ngân hàng</span>
+                            <span class="font-heading font-extrabold text-blue-600 dark:text-blue-400 text-sm">MB Bank</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-700">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Số tài khoản</span>
+                            <div class="flex items-center gap-2">
+                                <span id="pay-account-number" class="font-mono font-black text-slate-900 dark:text-white text-base tracking-wide">0869009241</span>
+                                <button type="button" onclick="copyPaymentText('0869009241', 'số tài khoản')" class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold hover:bg-orange-500/25 transition-all">
+                                    <i class="fa-regular fa-copy"></i> Sao chép
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-700">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Chủ tài khoản</span>
+                            <span class="font-bold text-slate-900 dark:text-white uppercase text-sm">ĐỖ ĐỨC DUY</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-700">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium">Số tiền</span>
+                            <span id="pay-course-price" class="font-heading font-black text-orange-500 text-base">299.000đ</span>
+                        </div>
+                        <div class="space-y-1.5 pt-1">
+                            <span class="text-slate-500 dark:text-slate-400 font-medium block">Nội dung chuyển khoản</span>
+                            <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5">
+                                <span id="pay-transfer-note" class="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs break-all">TKT</span>
+                                <button type="button" onclick="copyPaymentText(document.getElementById('pay-transfer-note').innerText, 'nội dung chuyển khoản')" class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold hover:bg-orange-500/25 transition-all shrink-0">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        <button type="button" onclick="confirmPaymentEnrollment()" class="w-full py-3.5 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> Tôi Đã Chuyển Khoản - Mở Khóa Học Ngay
+                        </button>
+                        <button type="button" onclick="closePaymentModal()" class="w-full py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs hover:opacity-90 transition-all">
+                            Đóng / Quay Lại
+                        </button>
+                    </div>
+                </div>
+            `;
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closePaymentModal();
+            });
+            document.body.appendChild(modal);
+            return modal;
+        }
+
+        function openPaymentModal(courseId, courseName, price) {
+            pendingPaymentCourse = { courseId, courseName, price };
+
+            const modal = ensurePaymentModalExists();
+            const nameEl = document.getElementById('pay-course-name');
+            const priceEl = document.getElementById('pay-course-price');
+            const noteEl = document.getElementById('pay-transfer-note');
+            const accEl = document.getElementById('pay-account-number');
+
+            if (nameEl) nameEl.innerText = courseName;
+            if (priceEl) priceEl.innerText = price;
+            if (accEl) accEl.innerText = '0869009241';
+
+            const shortTag = courseId === 'tin10' ? 'T10' : courseId === 'tin11' ? 'T11' : 'T12';
+            const safeName = (currentUser?.name || 'HocVien').replace(/\s+/g, ' ').trim();
+            const safeEmail = (currentUser?.email || '').trim();
+            if (noteEl) {
+                noteEl.innerText = `TKT ${safeName} ${safeEmail} ${shortTag}`.trim();
+            }
+
+            modal.classList.remove('hidden');
+            modal.style.setProperty('display', 'flex', 'important');
+            modal.style.setProperty('z-index', '9999', 'important');
+            modal.style.setProperty('opacity', '1', 'important');
+            modal.style.setProperty('visibility', 'visible', 'important');
         }
 
         function openPaymentModal(courseId, courseName, price) {
