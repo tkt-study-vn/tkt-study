@@ -1592,21 +1592,77 @@
                 return;
             }
 
-            const accounts = getSavedAccounts();
-            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
-            if (idx === -1) return;
-
-            const enrolled = getEnrolledCourses(accounts[idx]);
+            const enrolled = getEnrolledCourses(currentUser);
             if (enrolled.includes(courseId)) {
                 switchMainTab('study');
                 return;
             }
 
-            accounts[idx].enrolledCourses = [...enrolled, courseId];
-            currentUser = normalizeAccountStats(accounts[idx]);
-            saveAccounts(accounts);
+            openPaymentModal(courseId, courseName, price);
+        }
+
+        let pendingPaymentCourse = null;
+
+        function openPaymentModal(courseId, courseName, price) {
+            pendingPaymentCourse = { courseId, courseName, price };
+
+            const nameEl = document.getElementById('pay-course-name');
+            const priceEl = document.getElementById('pay-course-price');
+            const noteEl = document.getElementById('pay-transfer-note');
+            if (nameEl) nameEl.innerText = courseName;
+            if (priceEl) priceEl.innerText = price;
+
+            const shortTag = courseId === 'tin10' ? 'T10' : courseId === 'tin11' ? 'T11' : 'T12';
+            const safeName = (currentUser?.name || 'HocVien').replace(/\s+/g, ' ').trim();
+            const safeEmail = (currentUser?.email || '').trim();
+            if (noteEl) {
+                noteEl.innerText = `TKT ${safeName} ${safeEmail} ${shortTag}`.trim();
+            }
+
+            document.getElementById('payment-modal')?.classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            pendingPaymentCourse = null;
+            document.getElementById('payment-modal')?.classList.add('hidden');
+        }
+
+        function copyPaymentText(text, label) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Đã sao chép ${label}: ${text}`, 'success');
+            } catch (e) {
+                showToast(`Không thể sao chép ${label}, vui lòng copy thủ công.`, 'info');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function confirmPaymentEnrollment() {
+            if (!currentUser || !pendingPaymentCourse) return;
+
+            const { courseId, courseName, price } = pendingPaymentCourse;
+            const accounts = getSavedAccounts();
+            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
+            if (idx === -1) return;
+
+            const enrolled = getEnrolledCourses(accounts[idx]);
+            if (!enrolled.includes(courseId)) {
+                accounts[idx].enrolledCourses = [...enrolled, courseId];
+                currentUser = normalizeAccountStats(accounts[idx]);
+                saveAccounts(accounts);
+            }
+
+            closePaymentModal();
             updateCoursesAndStudyUI();
-            showToast(`Đăng ký thành công ${courseName} (${price})! Đã mở khóa trong mục Vào học.`, 'success');
+            switchMainTab('study');
+            showToast(`Đã xác nhận thanh toán ${courseName} (${price})! Đã mở khóa trong mục Vào học.`, 'success');
         }
 
         function switchCourseClass(classId) {
