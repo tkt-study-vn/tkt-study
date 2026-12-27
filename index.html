@@ -1578,35 +1578,32 @@
                     </div>
                     <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">${course.studyTitle}</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">${course.studyDesc}</p>
-                    <button onclick="playLessonVideo('${course.id}', '${course.lessonTitle}', '${course.lessonMeta}')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                    <button type="button" onclick="playLessonVideo('${course.id}', '${course.lessonTitle}', '${course.lessonMeta}')" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-circle-play"></i> Vào Học Ngay
                     </button>
                 </div>
             `).join('');
         }
 
+        let pendingPaymentCourse = null;
+
         function handleBuyCourse(courseId, courseName, price) {
             if (!currentUser) {
                 openAuthModal();
-                showToast(`Vui lòng đăng nhập để đăng ký ${courseName}!`, "info");
+                showToast("Vui lòng đăng nhập để mua khóa học!", "info");
                 return;
             }
-
             const enrolled = getEnrolledCourses(currentUser);
             if (enrolled.includes(courseId)) {
                 switchMainTab('study');
                 return;
             }
-
             openPaymentModal(courseId, courseName, price);
         }
-
-        let pendingPaymentCourse = null;
 
         function openPaymentModal(courseId, courseName, price) {
             pendingPaymentCourse = { courseId, courseName, price };
 
-            const modal = document.getElementById('payment-modal');
             const nameEl = document.getElementById('pay-course-name');
             const priceEl = document.getElementById('pay-course-price');
             const noteEl = document.getElementById('pay-transfer-note');
@@ -1623,11 +1620,15 @@
                 noteEl.innerText = `TKT ${safeName} ${safeEmail} ${shortTag}`.trim();
             }
 
+            const modal = document.getElementById('payment-modal');
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.style.setProperty('display', 'flex', 'important');
-                modal.style.setProperty('z-index', '9999', 'important');
             }
+        }
+
+        function closePaymentPage() {
+            closePaymentModal();
         }
 
         function closePaymentModal() {
@@ -1654,6 +1655,67 @@
                 closePaymentModal();
             }
         });
+
+        function copyPaymentText(text, label = 'thông tin') {
+            if (!text) return;
+            const onSuccess = () => showToast(`Đã sao chép ${label}!`, 'success');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    onSuccess();
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                onSuccess();
+            }
+        }
+
+        function confirmPaymentEnrollment() {
+            if (!currentUser) {
+                closePaymentModal();
+                openAuthModal();
+                showToast('Vui lòng đăng nhập để mở khóa khóa học!', 'info');
+                return;
+            }
+            if (!pendingPaymentCourse) {
+                closePaymentModal();
+                return;
+            }
+
+            const courseId = pendingPaymentCourse.courseId;
+            const courseName = pendingPaymentCourse.courseName;
+            const accounts = getSavedAccounts();
+            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
+
+            if (idx >= 0) {
+                const normalized = normalizeAccountStats(accounts[idx]);
+                if (!normalized.enrolledCourses.includes(courseId)) {
+                    normalized.enrolledCourses.push(courseId);
+                }
+                accounts[idx] = normalized;
+                currentUser = normalized;
+                saveAccounts(accounts);
+            } else {
+                const currentList = getEnrolledCourses(currentUser);
+                if (!currentList.includes(courseId)) currentList.push(courseId);
+                currentUser = normalizeAccountStats({ ...currentUser, enrolledCourses: currentList });
+            }
+
+            closePaymentModal();
+            updateCoursesAndStudyUI();
+            switchMainTab('study');
+            showToast(`Đã mở khóa "${courseName}" cho tài khoản của bạn!`, 'success');
+        }
 
         function switchCourseClass(classCode) {
             ['10', '11', '12'].forEach(code => {
