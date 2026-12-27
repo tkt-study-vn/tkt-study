@@ -1588,15 +1588,12 @@
         let pendingPaymentCourse = null;
 
         function handleBuyCourse(courseId, courseName, price) {
-            if (!currentUser) {
-                openAuthModal();
-                showToast("Vui lòng đăng nhập để mua khóa học!", "info");
-                return;
-            }
-            const enrolled = getEnrolledCourses(currentUser);
-            if (enrolled.includes(courseId)) {
-                switchMainTab('study');
-                return;
+            if (currentUser) {
+                const enrolled = getEnrolledCourses(currentUser);
+                if (enrolled.includes(courseId)) {
+                    switchMainTab('study');
+                    return;
+                }
             }
             openPaymentModal(courseId, courseName, price);
         }
