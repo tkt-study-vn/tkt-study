@@ -1610,9 +1610,11 @@
             const nameEl = document.getElementById('pay-course-name');
             const priceEl = document.getElementById('pay-course-price');
             const noteEl = document.getElementById('pay-transfer-note');
+            const accEl = document.getElementById('pay-account-number');
 
             if (nameEl) nameEl.innerText = courseName;
             if (priceEl) priceEl.innerText = price;
+            if (accEl) accEl.innerText = '0869009241';
 
             const shortTag = courseId === 'tin10' ? 'T10' : courseId === 'tin11' ? 'T11' : 'T12';
             const safeName = (currentUser?.name || 'HocVien').replace(/\s+/g, ' ').trim();
@@ -1623,7 +1625,8 @@
 
             if (modal) {
                 modal.classList.remove('hidden');
-                modal.style.display = 'flex';
+                modal.style.setProperty('display', 'flex', 'important');
+                modal.style.setProperty('z-index', '9999', 'important');
             }
         }
 
@@ -1632,84 +1635,25 @@
             const modal = document.getElementById('payment-modal');
             if (modal) {
                 modal.classList.add('hidden');
-                modal.style.display = 'none';
+                modal.style.setProperty('display', 'none', 'important');
             }
         }
 
-        function copyPaymentText(text, label) {
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        showToast(`Đã sao chép ${label}: ${text}`, 'success');
-                    }).catch(() => fallbackCopyText(text, label));
-                } else {
-                    fallbackCopyText(text, label);
-                }
-            } catch (err) {
-                fallbackCopyText(text, label);
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('payment-modal');
+            if (modal) {
+                modal.style.setProperty('display', 'none', 'important');
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closePaymentModal();
+                });
             }
-        }
+        });
 
-        function fallbackCopyText(text, label) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            tempInput.style.position = 'fixed';
-            tempInput.style.opacity = '0';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(`Đã sao chép ${label}: ${text}`, 'success');
-        }
-
-        function confirmPaymentEnrollment() {
-            if (!currentUser || !pendingPaymentCourse) {
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
                 closePaymentModal();
-                return;
             }
-
-            const { courseId, courseName } = pendingPaymentCourse;
-            const accounts = getSavedAccounts();
-            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
-            if (idx === -1) {
-                closePaymentModal();
-                return;
-            }
-
-            const acc = normalizeAccountStats(accounts[idx]);
-            if (!acc.enrolledCourses.includes(courseId)) {
-                acc.enrolledCourses.push(courseId);
-            }
-
-            accounts[idx] = acc;
-            currentUser = acc;
-            saveAccounts(accounts);
-
-            closePaymentModal();
-            updateCoursesAndStudyUI();
-            showToast(`Xác nhận thành công! Đã mở khóa ${courseName} ở mục Vào học.`, 'success');
-            switchMainTab('study');
-        }
-
-        function switchCourseClass(classCode) {
-            ['10', '11', '12'].forEach(code => {
-                const tabBtn = document.getElementById('course-tab-' + code);
-                const cardEl = document.getElementById('course-card-tin' + code);
-                if (tabBtn) {
-                    if (code === classCode) {
-                        tabBtn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold orange-gradient text-white orange-glow transition-all';
-                    } else {
-                        tabBtn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
-                    }
-                }
-                if (cardEl) {
-                    if (code === classCode) {
-                        cardEl.classList.add('ring-2', 'ring-orange-500');
-                    } else {
-                        cardEl.classList.remove('ring-2', 'ring-orange-500');
-                    }
-                }
-            });
+        });
 
             const targetCard = document.getElementById('course-card-tin' + classCode);
             if (targetCard) {
