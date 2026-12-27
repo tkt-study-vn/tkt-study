@@ -1636,6 +1636,113 @@
             }
         }
 
+        function copyPaymentText(text, label) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast(`Đã sao chép ${label}: ${text}`, 'success');
+                    }).catch(() => fallbackCopyText(text, label));
+                } else {
+                    fallbackCopyText(text, label);
+                }
+            } catch (err) {
+                fallbackCopyText(text, label);
+            }
+        }
+
+        function fallbackCopyText(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Đã sao chép ${label}: ${text}`, 'success');
+        }
+
+        function confirmPaymentEnrollment() {
+            if (!currentUser || !pendingPaymentCourse) {
+                closePaymentModal();
+                return;
+            }
+
+            const { courseId, courseName } = pendingPaymentCourse;
+            const accounts = getSavedAccounts();
+            const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
+            if (idx === -1) {
+                closePaymentModal();
+                return;
+            }
+
+            const acc = normalizeAccountStats(accounts[idx]);
+            if (!acc.enrolledCourses.includes(courseId)) {
+                acc.enrolledCourses.push(courseId);
+            }
+
+            accounts[idx] = acc;
+            currentUser = acc;
+            saveAccounts(accounts);
+
+            closePaymentModal();
+            updateCoursesAndStudyUI();
+            showToast(`Xác nhận thành công! Đã mở khóa ${courseName} ở mục Vào học.`, 'success');
+            switchMainTab('study');
+        }
+
+        function switchCourseClass(classCode) {
+            ['10', '11', '12'].forEach(code => {
+                const tabBtn = document.getElementById('course-tab-' + code);
+                const cardEl = document.getElementById('course-card-tin' + code);
+                if (tabBtn) {
+                    if (code === classCode) {
+                        tabBtn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold orange-gradient text-white orange-glow transition-all';
+                    } else {
+                        tabBtn.className = 'px-6 py-2.5 rounded-2xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all';
+                    }
+                }
+                if (cardEl) {
+                    if (code === classCode) {
+                        cardEl.classList.add('ring-2', 'ring-orange-500');
+                    } else {
+                        cardEl.classList.remove('ring-2', 'ring-orange-500');
+                    }
+                }
+            });
+
+            const targetCard = document.getElementById('course-card-tin' + classCode);
+            if (targetCard) {
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function playLessonVideo(courseId, lessonTitle, lessonMeta) {
+            if (!currentUser) {
+                openAuthModal();
+                showToast("Vui lòng đăng nhập để xem bài giảng!", "info");
+                return;
+            }
+            const enrolled = getEnrolledCourses(currentUser);
+            if (!enrolled.includes(courseId)) {
+                showToast("Bạn chưa đăng ký khóa học này!", "info");
+                switchMainTab('courses');
+                return;
+            }
+
+            switchMainTab('courses');
+            const player = document.getElementById('video-player-container');
+            const titleEl = document.getElementById('video-playing-title');
+            if (titleEl) {
+                titleEl.innerHTML = `<i class="fa-solid fa-circle-play text-orange-500"></i> ${lessonTitle} <span class="text-xs text-slate-400 font-normal ml-2">(${lessonMeta})</span>`;
+            }
+            if (player) {
+                player.classList.remove('hidden');
+                player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showToast(`Đang mở bài giảng: ${lessonTitle}`, 'success');
+        }
+
         function closeVideoPlayer() {
             document.getElementById('video-player-container')?.classList.add('hidden');
         }
