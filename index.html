@@ -413,29 +413,10 @@
                         <h3 id="quiz-content-title" class="font-heading font-bold text-xl text-slate-900 dark:text-white">
                             Danh Sách Đề Thi - Tin Học Lớp 10
                         </h3>
-                        <span class="text-xs text-orange-500 font-bold bg-orange-50 dark:bg-orange-950/50 px-3 py-1 rounded-full">Thời gian làm bài: 45 phút</span>
+                        <span id="quiz-time-badge" class="text-xs text-orange-500 font-bold bg-orange-50 dark:bg-orange-950/50 px-3 py-1 rounded-full">Thời gian làm bài: 45 phút</span>
                     </div>
 
-                    <div id="quiz-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between hover:border-orange-500/50 transition-all">
-                            <div class="space-y-1">
-                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản</h4>
-                                <p class="text-xs text-slate-400">40 Câu hỏi | Thời gian: 45 Phút</p>
-                            </div>
-                            <button onclick="showToast('Đang khởi tạo phòng thi thử...', 'info')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow whitespace-nowrap">
-                                Vào Thi
-                            </button>
-                        </div>
-                        <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between hover:border-orange-500/50 transition-all">
-                            <div class="space-y-1">
-                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Đề Thi Số 02 - Tổng Ôn Tập Đánh Giá Năng Lực</h4>
-                                <p class="text-xs text-slate-400">40 Câu hỏi | Thời gian: 45 Phút</p>
-                            </div>
-                            <button onclick="showToast('Đang khởi tạo phòng thi thử...', 'info')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow whitespace-nowrap">
-                                Vào Thi
-                            </button>
-                        </div>
-                    </div>
+                    <div id="quiz-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
             </div>
         </div>
@@ -489,16 +470,26 @@
         </div>
 
         <!-- Khung Làm Bài Kiểm Tra Trực Tiếp (Tự động cộng tổng điểm khi nộp bài) -->
-        <div id="active-exam-box" class="hidden max-w-4xl mx-auto my-8 bg-white dark:bg-slate-800 rounded-3xl p-8 border-2 border-orange-500 shadow-xl space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-700 pb-4">
+        <div id="active-exam-box" class="hidden max-w-4xl mx-auto my-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border-2 border-orange-500 shadow-xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-4">
                 <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-orange-500">Đang Làm Bài Kiểm Tra</span>
+                    <span id="exam-modal-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-orange-500">Phòng Thi Trực Tuyến • Thời Gian Quy Định: 45 Phút</span>
                     <h3 id="exam-modal-title" class="font-heading font-bold text-xl text-slate-900 dark:text-white mt-0.5"></h3>
                 </div>
-                <button onclick="cancelExamSimulation()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-xs font-bold hover:opacity-90">
-                    Hủy bài
-                </button>
+                <div class="flex items-center gap-3">
+                    <div id="exam-countdown-box" class="px-4 py-2 rounded-2xl bg-orange-50 dark:bg-orange-950/60 border border-orange-500/40 text-orange-600 dark:text-orange-400 font-mono font-black text-base flex items-center gap-2">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="exam-timer-display">45:00</span>
+                    </div>
+                    <button type="button" onclick="earlySubmitExamSimulation()" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-flag-checkered"></i> Nộp Bài Sớm
+                    </button>
+                    <button type="button" onclick="cancelExamSimulation()" class="px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-xs font-bold hover:opacity-90">
+                        Hủy bài
+                    </button>
+                </div>
             </div>
+            <div id="exam-result-banner" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 text-xs sm:text-sm text-emerald-800 dark:text-emerald-200 font-semibold"></div>
             <form id="exam-questions-form" onsubmit="submitExamSimulation(event)" class="space-y-5"></form>
         </div>
 
@@ -684,7 +675,7 @@
         </div>
     </div>
 
-    <!-- GOOGLE ACCOUNT CHOOSER MODAL (Bảng chọn tài khoản Google để phân biệt nick) -->
+    <!-- GOOGLE ACCOUNT CHOOSER MODAL -->
     <div id="google-picker-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 relative">
             <button onclick="closeGoogleAccountPicker()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -704,10 +695,8 @@
                 </div>
             </div>
 
-            <!-- Danh sách tài khoản Google đã lưu -->
             <div id="google-account-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
 
-            <!-- Thêm tài khoản Google mới để test phân biệt nick -->
             <form onsubmit="handleAddGoogleAccount(event)" class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
                 <p class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                     <i class="fa-solid fa-user-plus text-orange-500"></i> Sử dụng một tài khoản khác
@@ -721,7 +710,7 @@
         </div>
     </div>
 
-    <!-- PAYMENT MODAL (Trang Thanh Toán MB Bank - 0869009241 - ĐỖ ĐỨC DUY) -->
+    <!-- PAYMENT MODAL (MB Bank - 0869009241 - ĐỖ ĐỨC DUY) -->
     <div id="payment-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 relative max-h-[90vh] overflow-y-auto">
             <button type="button" onclick="closePaymentModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -736,7 +725,6 @@
                 <p id="pay-course-name" class="text-xs font-bold text-orange-500">Khóa Học Tin Học</p>
             </div>
 
-            <!-- Thông tin tài khoản ngân hàng -->
             <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-3.5 text-xs">
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-700">
                     <span class="text-slate-500 dark:text-slate-400 font-medium">Ngân hàng</span>
@@ -781,7 +769,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <script>
         let currentUser = null;
         let isDarkMode = document.documentElement.classList.contains('dark');
@@ -875,6 +862,7 @@
             renderLeaderboard();
         }
 
+        // ==================== NGÂN HÀNG CÂU HỎI ====================
         const EXAM_SAMPLE_QUESTIONS = [
             {
                 q: "Câu 1: Đơn vị cơ bản nhỏ nhất lưu trữ thông tin trong máy tính là gì?",
@@ -898,41 +886,248 @@
             }
         ];
 
+        // ĐỀ THI CHÍNH THỨC KỲ THI TỐT NGHIỆP THPT NĂM 2026 - MÔN TIN HỌC - MÃ ĐỀ 0501 (PHẦN I: 24 CÂU)
+        const EXAM_0501_QUESTIONS = [
+            {
+                q: "Câu 1: Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nSau khi thực hiện đoạn chương trình trên, biến T có giá trị nào sau đây?",
+                code: "Python:\nL = [2, 5, 4]\nk, n, T = 1, 3, 0\nfor i in range(0, n):\n    for j in range(0, i + 1):\n        T = T + k * L[j]\n    k = -1 * k\n\nC++:\nint k = 1, n = 3, T = 0, L[] = {2, 5, 4};\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < i + 1; j++) {\n        T = T + k * L[j];\n    }\n    k = -1 * k;\n}",
+                options: ["A. 6.", "B. -5.", "C. 2.", "D. -11."],
+                correct: 0
+            },
+            {
+                q: "Câu 2: Phương án nào sau đây liệt kê đơn vị đo dung lượng bộ nhớ theo thứ tự giảm dần?",
+                options: ["A. Terabyte, Kilobyte, Megabyte.", "B. Megabyte, Kilobyte, Terabyte.", "C. Terabyte, Megabyte, Kilobyte.", "D. Megabyte, Terabyte, Kilobyte."],
+                correct: 2
+            },
+            {
+                q: "Câu 3: Phương án nào sau đây chỉ ra ưu điểm của giao tiếp trên không gian mạng?",
+                options: ["A. Luôn quan sát được thái độ của người nói.", "B. Tạo cơ hội mở rộng các mối quan hệ xã hội.", "C. Không phụ thuộc vào thiết bị công nghệ.", "D. Đảm bảo tin cậy và bảo mật thông tin tuyệt đối."],
+                correct: 1
+            },
+            {
+                q: "Câu 4: Cặp thẻ HTML nào sau đây được dùng để tạo các mục của danh sách?",
+                options: ["A. <ul> </ul>", "B. <td> </td>", "C. <li> </li>", "D. <ol> </ol>"],
+                correct: 2
+            },
+            {
+                q: "Câu 5: Đoạn mã CSS nào sau đây được áp dụng để định dạng đoạn văn bản theo cỡ chữ 20 pixel với đường viền bao quanh là các dấu chấm liền nhau màu đen?",
+                options: [
+                    "A. p{font-size: 20px; border-style: solid;}",
+                    "B. p{font-size: 20px; border-style: dotted;}",
+                    "C. p{font-size: 20pt; border-style: solid;}",
+                    "D. p{font-size: 20pt; border-style: dotted;}"
+                ],
+                correct: 1
+            },
+            {
+                q: "Câu 6: Cách ứng xử nào sau đây thể hiện tính nhân văn khi thấy một người bạn thường xuyên chia sẻ các thông tin chưa được kiểm chứng lên mạng xã hội?",
+                options: [
+                    "A. Nhắn tin riêng phân tích và khuyên nhủ bạn.",
+                    "B. Công khai phê phán về hành động của bạn.",
+                    "C. Lập nhóm riêng với các bạn khác để bàn luận.",
+                    "D. Hủy kết nối với bạn đó trên mạng xã hội."
+                ],
+                correct: 0
+            },
+            {
+                q: "Câu 7: Hệ thống camera thông minh của một bãi gửi xe được trang bị khả năng nhận dạng biển số xe. Chức năng xử lí dữ liệu hình ảnh của camera này thuộc lĩnh vực nào sau đây của Trí tuệ nhân tạo?",
+                options: ["A. Xử lí tiếng nói.", "B. Điều khiển rô-bốt.", "C. Thị giác máy tính.", "D. Xử lí ngôn ngữ tự nhiên."],
+                correct: 2
+            },
+            {
+                q: "Câu 8: Cho đoạn mã HTML và CSS sau:\nKhi thực hiện đoạn mã trên, dòng chữ \"Tin học\" sẽ được hiển thị trên trình duyệt theo định dạng nào dưới đây?",
+                code: "<html> <head> <style> .tieude{color: yellow; font-weight: bold;}\n#tieude{color: red; font-style: italic;}\n</style> </head> <body> <h2 id=\"tieude\" class=\"tieude\">Tin học</h2> </body> </html>",
+                options: [
+                    "A. Màu vàng, in đậm và không nghiêng.",
+                    "B. Màu đỏ, in đậm và nghiêng.",
+                    "C. Màu đỏ, in nghiêng và không đậm.",
+                    "D. Màu vàng, in đậm và nghiêng."
+                ],
+                correct: 1
+            },
+            {
+                q: "Câu 9: Ứng dụng nào sau đây là một Chatbot có sử dụng Trí tuệ nhân tạo?",
+                options: ["A. Copilot.", "B. Notepad.", "C. Geogebra.", "D. WinRAR."],
+                correct: 0
+            },
+            {
+                q: "Câu 10: Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nSau khi thực hiện đoạn chương trình trên, giá trị nào sau đây được hiển thị trên màn hình?",
+                code: "Python:\nx, a, b = 1, 4, 8\nwhile (a < b):\n    if (x < a): x = x * a\n    else: x = x // a\n    a = a + 1\nprint(x)\n\nC++:\nint x = 1, a = 4, b = 8;\nwhile (a < b) {\n    if (x < a) x = x * a;\n    else x = x / a;\n    a = a + 1;\n}\ncout << x;",
+                options: ["A. 4.", "B. 21.", "C. 0.", "D. 20."],
+                correct: 1
+            },
+            {
+                q: "Câu 11: Phát biểu nào sau đây nêu đúng chức năng chính của Switch?",
+                options: [
+                    "A. Phân giải tên miền thành địa chỉ IP dưới dạng nhị phân.",
+                    "B. Định danh các máy tính có trong mạng thông qua địa chỉ IPv4.",
+                    "C. Định tuyến cho gói dữ liệu khi truyền đi giữa các mạng.",
+                    "D. Chuyển dữ liệu đến đúng thiết bị nhận thông qua địa chỉ MAC."
+                ],
+                correct: 3
+            },
+            {
+                q: "Câu 12: Thành phần nào sau đây thuộc hệ cơ sở dữ liệu?",
+                options: ["A. Không gian lưu trữ đám mây.", "B. Hệ quản trị cơ sở dữ liệu.", "C. Máy chủ dữ liệu của tổ chức.", "D. Tập hợp các trang tính."],
+                correct: 1
+            },
+            {
+                q: "Câu 13: Một học sinh đã tạo siêu liên kết sau trong một trang web:\n<a href=\"#binhluan\">Bình luận</a>\nCần thực hiện đoạn mã HTML nào sau đây để khi nhấn vào liên kết này người dùng được điều hướng đến vùng nhập dữ liệu có 10 dòng 8 cột trong cùng trang web trên?",
+                options: [
+                    "A. <textarea name=\"binhluan\" rows=\"10\" cols=\"8\"></textarea>",
+                    "B. <textarea id=\"binhluan\" rows=\"8\" cols=\"10\"></textarea>",
+                    "C. <textarea name=\"binhluan\" rows=\"8\" cols=\"10\"></textarea>",
+                    "D. <textarea id=\"binhluan\" rows=\"10\" cols=\"8\"></textarea>"
+                ],
+                correct: 3
+            },
+            {
+                q: "Câu 14: Việc chia sẻ một thư mục trên máy tính với quyền sửa cho một hoặc một nhóm người dùng trên các máy tính khác trong cùng mạng LAN có các thao tác sau:\n(1) Tìm và chọn thư mục cần chia sẻ trên máy tính.\n(2) Thiết lập quyền sửa cho người dùng.\n(3) Chọn tên một hoặc nhóm người dùng cần được chia sẻ.\n(4) Mở ứng dụng quản lí tệp.\nPhương án nào sau đây nêu đúng thứ tự thực hiện các thao tác trên?",
+                options: ["A. (4), (1), (3), (2).", "B. (4), (3), (1), (2).", "C. (1), (4), (2), (3).", "D. (1), (3), (2), (4)."],
+                correct: 0
+            },
+            {
+                q: "Câu 15: Nhận định nào sau đây phản ánh đúng một rủi ro về an toàn thông tin do ảnh hưởng của Trí tuệ nhân tạo?",
+                options: [
+                    "A. Trí tuệ nhân tạo có thể bị lợi dụng để tạo ra các nội dung giả mạo.",
+                    "B. Trí tuệ nhân tạo khiến cho tốc độ truyền dữ liệu qua Internet bị chậm lại.",
+                    "C. Dung lượng bộ nhớ trên các thiết bị lưu trữ của người dùng giảm đáng kể.",
+                    "D. Chi phí đầu tư hạ tầng mạng Internet tăng cao do yêu cầu xử lí dữ liệu lớn."
+                ],
+                correct: 0
+            },
+            {
+                q: "Câu 16: Lựa chọn ngôn ngữ lập trình Python hoặc C++ để tìm hiểu đoạn chương trình sau:\nGiả sử a và b là hai số nguyên dương khác nhau, sau khi thực hiện đoạn chương trình trên, n là số nguyên dương thỏa mãn tính chất nào sau đây?",
+                code: "Python:\nn = 1\nwhile n % a != 0 and n % b != 0:\n    n = n + 1\n\nC++:\nint n = 1;\nwhile (n % a != 0 && n % b != 0)\n    n = n + 1;",
+                options: [
+                    "A. Nhỏ nhất và chia hết cho a hoặc b.",
+                    "B. Nhỏ nhất và chia hết cho cả a và b.",
+                    "C. Lớn nhất và là ước số của a hoặc b.",
+                    "D. Lớn nhất và là ước số của cả a và b."
+                ],
+                correct: 0
+            },
+            {
+                q: "Câu 17: Nhiệm vụ nào sau đây thể hiện đặc trưng tạo nội dung mới của Trí tuệ nhân tạo tạo sinh?",
+                options: [
+                    "A. Chẩn đoán bệnh dựa trên việc phân loại hình ảnh chụp X-quang.",
+                    "B. Tạo ra đoạn mã chương trình từ mô tả yêu cầu bằng ngôn ngữ tự nhiên.",
+                    "C. Nhận diện và đếm số lượng phương tiện giao thông trong một bức ảnh.",
+                    "D. Dự báo lượng mưa dựa trên dữ liệu khí tượng của mười năm trước đó."
+                ],
+                correct: 1
+            },
+            {
+                q: "Câu 18: Cho đoạn mã HTML và CSS sau:\nĐoạn mã trên định dạng dòng chữ \"Chúc em thi tốt!\" với các thuộc tính cỡ chữ, vùng lề, vùng đệm tương ứng với các giá trị nào sau đây?",
+                code: "<style> p {font-size: 25px; padding: 30px; margin: 20px;} </style>\n<body> <p>Chúc em thi tốt!</p> </body>",
+                options: [
+                    "A. 30px, 20px, 25px.",
+                    "B. 25px, 20px, 30px.",
+                    "C. 20px, 30px, 25px.",
+                    "D. 25px, 30px, 20px."
+                ],
+                correct: 1
+            },
+            {
+                q: "Câu 19: Bảng dữ liệu các bộ phim được công chiếu tại một rạp chiếu phim có các cột sau: Mã phim, Tên phim, Loại phim, Thời lượng, Ngày khởi chiếu, Giá vé. Cần thực hiện khai thác dữ liệu từ bảng này trong trường hợp nào sau đây?",
+                options: [
+                    "A. Đưa ra tên các bộ phim được chiếu từ ngày 20/11/2025.",
+                    "B. Xóa khỏi bảng các bộ phim có thời lượng ít hơn 60 phút.",
+                    "C. Điều chỉnh lại giá vé của các bộ phim khoa học viễn tưởng.",
+                    "D. Bổ sung thêm các bộ phim được phát hành mới nhất."
+                ],
+                correct: 3
+            },
+            {
+                q: "Câu 20: Trong một buổi học trực tuyến, một bạn liên tục ngắt lời cô giáo để đặt câu hỏi. Bạn lớp trưởng nên xử lí tình huống này theo cách nào sau đây để đảm bảo mọi người trong lớp đều được tôn trọng?",
+                options: [
+                    "A. Nhắn tin kêu gọi các thành viên khác phê phán hành động đó.",
+                    "B. Bật micro và phê bình bạn đó vì đã liên tục ngắt lời cô giáo.",
+                    "C. Nhắn tin riêng nhẹ nhàng nhắc bạn đợi đến lượt phát biểu.",
+                    "D. Lờ đi và không có hành động gì để tránh làm mất lòng bạn."
+                ],
+                correct: 2
+            },
+            {
+                q: "Câu 21: Kiến thức về chủ đề nào sau đây không nằm trong yêu cầu đối với người làm nghề lập trình?",
+                options: ["A. Phần mềm thiết kế đồ họa.", "B. Cấu trúc dữ liệu và giải thuật.", "C. Ngôn ngữ truy vấn SQL.", "D. Ngôn ngữ lập trình bậc cao."],
+                correct: 0
+            },
+            {
+                q: "Câu 22: Người quản trị cơ sở dữ liệu cần thực hiện được công việc nào sau đây?",
+                options: [
+                    "A. Phát triển phần mềm ứng dụng cơ sở dữ liệu.",
+                    "B. Đảm bảo an toàn và bảo mật mạng máy tính.",
+                    "C. Cài đặt, cập nhật hệ quản trị cơ sở dữ liệu.",
+                    "D. Kiểm thử và đảm bảo chất lượng phần mềm."
+                ],
+                correct: 2
+            },
+            {
+                q: "Câu 23: Phương án nào sau đây nêu đúng một công việc chính của người làm nghề quản trị mạng máy tính?",
+                options: [
+                    "A. Kiểm tra và tháo lắp linh kiện phần cứng.",
+                    "B. Khắc phục lỗi và sửa chữa máy tính.",
+                    "C. Quản lí và duy trì hệ thống thông tin.",
+                    "D. Cài đặt và điều chỉnh hiệu năng mạng."
+                ],
+                correct: 3
+            },
+            {
+                q: "Câu 24: Nghề nào sau đây thuộc nhóm nghề dịch vụ trong ngành Công nghệ thông tin?",
+                options: [
+                    "A. Bảo mật hệ thống thông tin.",
+                    "B. Sửa chữa và bảo trì máy tính.",
+                    "C. Quản trị mạng máy tính.",
+                    "D. Quản trị và bảo trì hệ thống."
+                ],
+                correct: 1
+            }
+        ];
+
+        const EXAM_QUESTION_BANKS = {
+            'qg-ct-0501': EXAM_0501_QUESTIONS
+        };
+
         const QUIZ_BANK_BY_MODE = {
             tin10: {
                 title: 'Danh Sách Đề Thi - Tin Học Lớp 10',
                 metaBadge: 'Thời gian làm bài: 45 phút',
                 grade: '10',
+                durationMinutes: 45,
                 exams: [
-                    { id: 't10-01', name: 'Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản', info: '40 Câu hỏi | Thời gian: 45 Phút' },
-                    { id: 't10-02', name: 'Đề Thi Số 02 - Thuật Toán & Lập Trình Python Cơ Bản', info: '40 Câu hỏi | Thời gian: 45 Phút' }
+                    { id: 't10-01', name: 'Đề Thi Số 01 - Trắc Nghiệm Kiến Thức Căn Bản', info: '40 Câu hỏi | Thời gian: 45 Phút', durationMinutes: 45 },
+                    { id: 't10-02', name: 'Đề Thi Số 02 - Thuật Toán & Lập Trình Python Cơ Bản', info: '40 Câu hỏi | Thời gian: 45 Phút', durationMinutes: 45 }
                 ]
             },
             tin11: {
                 title: 'Danh Sách Đề Thi - Tin Học Lớp 11',
                 metaBadge: 'Thời gian làm bài: 45 phút',
                 grade: '11',
+                durationMinutes: 45,
                 exams: [
-                    { id: 't11-01', name: 'Đề Thi Số 01 - Kiến Trúc Máy Tính & Hệ Quản Trị CSDL', info: '40 Câu hỏi | Thời gian: 45 Phút' },
-                    { id: 't11-02', name: 'Đề Thi Số 02 - SQL, Mạng Máy Tính & Thiết Kế Web', info: '40 Câu hỏi | Thời gian: 45 Phút' }
+                    { id: 't11-01', name: 'Đề Thi Số 01 - Kiến Trúc Máy Tính & Hệ Quản Trị CSDL', info: '40 Câu hỏi | Thời gian: 45 Phút', durationMinutes: 45 },
+                    { id: 't11-02', name: 'Đề Thi Số 02 - SQL, Mạng Máy Tính & Thiết Kế Web', info: '40 Câu hỏi | Thời gian: 45 Phút', durationMinutes: 45 }
                 ]
             },
             'tin12-thptqg:chinhthuc': {
                 title: 'Danh Sách Đề Thi - Đề Thi Chính Thức Lớp 12 & THPT QG',
                 metaBadge: 'Thời gian làm bài: 50 phút',
                 grade: '12',
+                durationMinutes: 50,
                 exams: [
-                    { id: 'qg-ct-01', name: 'Đề Thi Chính Thức Số 01 - Cấu Trúc Đề Chuẩn Bộ GD&ĐT', info: '40 Câu hỏi | Thời gian: 50 Phút' },
-                    { id: 'qg-ct-02', name: 'Đề Thi Chính Thức Số 02 - Tổng Hợp Lớp 10, 11 & 12', info: '40 Câu hỏi | Thời gian: 50 Phút' }
+                    { id: 'qg-ct-0501', name: 'Đề Thi Chính Thức THPT 2026 - Mã đề 0501 (Phần I - 24 câu)', info: '24 Câu trắc nghiệm (6 điểm) | Thời gian: 50 Phút', durationMinutes: 50 },
+                    { id: 'qg-ct-02', name: 'Đề Thi Chính Thức Số 02 - Tổng Hợp Lớp 10, 11 & 12', info: '40 Câu hỏi | Thời gian: 50 Phút', durationMinutes: 50 }
                 ]
             },
             'tin12-thptqg:thithu': {
                 title: 'Danh Sách Đề Thi - Đề Thi Thử TKT Study Lớp 12',
                 metaBadge: 'Thời gian làm bài: 50 phút',
                 grade: '12',
+                durationMinutes: 50,
                 exams: [
-                    { id: 'qg-tt-01', name: 'Đề Thi Thử TKT Study Số 01 - Chuyên Đề Vận Dụng Cao', info: '40 Câu hỏi | Thời gian: 50 Phút' },
-                    { id: 'qg-tt-02', name: 'Đề Thi Thử TKT Study Số 02 - Bứt Phá Điểm 9+ Tin Học', info: '40 Câu hỏi | Thời gian: 50 Phút' }
+                    { id: 'qg-tt-01', name: 'Đề Thi Thử TKT Study Số 01 - Chuyên Đề Vận Dụng Cao', info: '40 Câu hỏi | Thời gian: 50 Phút', durationMinutes: 50 },
+                    { id: 'qg-tt-02', name: 'Đề Thi Thử TKT Study Số 02 - Bứt Phá Điểm 9+ Tin Học', info: '40 Câu hỏi | Thời gian: 50 Phút', durationMinutes: 50 }
                 ]
             }
         };
@@ -940,9 +1135,18 @@
         let activeQuizCategory = 'tin10';
         let activeThptSubtab = 'chinhthuc';
 
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function renderQuizList() {
             const listContainer = document.getElementById('quiz-list-container');
             const titleEl = document.getElementById('quiz-content-title');
+            const badgeEl = document.getElementById('quiz-time-badge');
             if (!listContainer) return;
 
             const key = activeQuizCategory === 'tin12-thptqg'
@@ -951,16 +1155,18 @@
             const bank = QUIZ_BANK_BY_MODE[key] || QUIZ_BANK_BY_MODE.tin10;
 
             if (titleEl) titleEl.innerText = bank.title;
+            if (badgeEl) badgeEl.innerText = bank.metaBadge;
 
             listContainer.innerHTML = bank.exams.map(exam => {
                 const safeName = exam.name.replace(/'/g, "\\'");
+                const mins = exam.durationMinutes || bank.durationMinutes || 45;
                 return `
                     <div class="p-5 rounded-2xl border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between gap-3 hover:border-orange-500/50 transition-all">
                         <div class="space-y-1">
                             <h4 class="font-bold text-sm text-slate-900 dark:text-white">${exam.name}</h4>
                             <p class="text-xs text-slate-400">${exam.info}</p>
                         </div>
-                        <button type="button" onclick="startExamSimulation('${safeName}', '${bank.grade}')" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow hover:opacity-95 transition-all whitespace-nowrap shrink-0">
+                        <button type="button" onclick="startExamSimulation('${safeName}', '${bank.grade}', '${exam.id}', ${mins})" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold orange-glow hover:opacity-95 transition-all whitespace-nowrap shrink-0">
                             Vào Thi
                         </button>
                     </div>
@@ -969,81 +1175,201 @@
         }
 
         let currentExamMeta = null;
+        let examTimerInterval = null;
+        let examRemainingSeconds = 45 * 60;
+        let examTotalSeconds = 45 * 60;
 
-        function startExamSimulation(examTitle, grade = '10') {
+        function formatExamSeconds(totalSec) {
+            const safeSec = Math.max(0, Number(totalSec || 0));
+            const mins = Math.floor(safeSec / 60);
+            const secs = safeSec % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function stopExamTimer() {
+            if (examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
+            }
+        }
+
+        function startExamTimer(durationSeconds = 45 * 60) {
+            stopExamTimer();
+            examTotalSeconds = durationSeconds;
+            examRemainingSeconds = durationSeconds;
+            const timerEl = document.getElementById('exam-timer-display');
+            if (timerEl) timerEl.innerText = formatExamSeconds(examRemainingSeconds);
+
+            examTimerInterval = setInterval(() => {
+                examRemainingSeconds -= 1;
+                if (timerEl) timerEl.innerText = formatExamSeconds(examRemainingSeconds);
+
+                if (examRemainingSeconds <= 0) {
+                    stopExamTimer();
+                    showToast("Đã hết thời gian làm bài! Hệ thống tự động nộp bài và chấm điểm.", "info");
+                    finalizeExamSubmission(true);
+                }
+            }, 1000);
+        }
+
+        function startExamSimulation(examTitle, grade = '10', examId = '', durationMinutes = 45) {
             if (!currentUser) {
                 openAuthModal();
                 showToast("Hãy đăng nhập Google trước để điểm bài kiểm tra được cộng vào tổng điểm của bạn!", "info");
                 return;
             }
-            currentExamMeta = { title: examTitle, grade: String(grade) };
+
+            const questions = EXAM_QUESTION_BANKS[examId] || EXAM_SAMPLE_QUESTIONS;
+            const maxScore = examId === 'qg-ct-0501' ? 6.0 : 10.0;
+
+            currentExamMeta = {
+                id: examId,
+                title: examTitle,
+                grade: String(grade),
+                questions,
+                maxScore,
+                durationMinutes,
+                submitted: false
+            };
+
             const box = document.getElementById('active-exam-box');
             const titleEl = document.getElementById('exam-modal-title');
+            const subtitleEl = document.getElementById('exam-modal-subtitle');
             const formEl = document.getElementById('exam-questions-form');
+            const resultBanner = document.getElementById('exam-result-banner');
             if (!box || !titleEl || !formEl) return;
 
+            if (resultBanner) {
+                resultBanner.classList.add('hidden');
+                resultBanner.innerHTML = '';
+            }
+
             titleEl.innerText = examTitle;
-            formEl.innerHTML = EXAM_SAMPLE_QUESTIONS.map((item, idx) => `
-                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                    <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">${item.q}</div>
+            if (subtitleEl) {
+                subtitleEl.innerText = `Phòng Thi Trực Tuyến • Thời Gian Quy Định: ${durationMinutes} Phút • Thang Điểm: ${maxScore} Điểm`;
+            }
+
+            formEl.innerHTML = questions.map((item, idx) => `
+                <div id="exam-q-card-${idx}" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                    <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white whitespace-pre-line leading-relaxed">${escapeHtml(item.q)}</div>
+                    ${item.code ? `<pre class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] font-mono overflow-x-auto leading-relaxed">${escapeHtml(item.code)}</pre>` : ''}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         ${item.options.map((opt, oIdx) => `
-                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-orange-500 text-xs text-slate-700 dark:text-slate-200">
-                                <input type="radio" name="q_${idx}" value="${oIdx}" class="accent-orange-500">
-                                <span>${opt}</span>
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-orange-500 text-xs text-slate-700 dark:text-slate-200">
+                                <input type="radio" name="q_${idx}" value="${oIdx}" class="accent-orange-500 mt-0.5 shrink-0">
+                                <span class="whitespace-pre-line">${escapeHtml(opt)}</span>
                             </label>
                         `).join('')}
                     </div>
                 </div>
             `).join('') + `
-                <div class="flex justify-end pt-2">
-                    <button type="submit" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
-                        <i class="fa-solid fa-check-circle mr-1.5"></i> Nộp Bài & Cộng Tổng Điểm
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Có thể bấm <strong>Nộp Bài Sớm</strong> bất cứ lúc nào hoặc nộp khi làm xong.</span>
+                    <button type="submit" id="exam-submit-btn" class="px-6 py-3 rounded-2xl orange-gradient text-white font-bold text-xs orange-glow hover:opacity-95 transition-all">
+                        <i class="fa-solid fa-check-circle mr-1.5"></i> Nộp Bài & Tự Chấm Điểm
                     </button>
                 </div>
             `;
 
             box.classList.remove('hidden');
-            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            startExamTimer(durationMinutes * 60);
+            box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function earlySubmitExamSimulation() {
+            if (!currentExamMeta || currentExamMeta.submitted) return;
+            finalizeExamSubmission(false);
         }
 
         function cancelExamSimulation() {
+            stopExamTimer();
             currentExamMeta = null;
             document.getElementById('active-exam-box')?.classList.add('hidden');
         }
 
-        function submitExamSimulation(e) {
-            e.preventDefault();
-            if (!currentUser || !currentExamMeta) return;
+        function finalizeExamSubmission(isAutoByTimeout = false) {
+            if (!currentUser || !currentExamMeta || currentExamMeta.submitted) return;
+            currentExamMeta.submitted = true;
+            stopExamTimer();
+
+            const questions = currentExamMeta.questions || EXAM_SAMPLE_QUESTIONS;
+            const maxScore = currentExamMeta.maxScore || 10.0;
 
             let correctCount = 0;
-            EXAM_SAMPLE_QUESTIONS.forEach((item, idx) => {
+            questions.forEach((item, idx) => {
                 const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
-                if (selected && Number(selected.value) === item.correct) {
+                const chosenVal = selected ? Number(selected.value) : -1;
+                const isCorrect = chosenVal === item.correct;
+                if (isCorrect) {
                     correctCount += 1;
+                }
+
+                const card = document.getElementById(`exam-q-card-${idx}`);
+                if (card) {
+                    card.classList.remove('border-slate-200', 'dark:border-slate-700');
+                    card.classList.add(isCorrect ? 'border-emerald-500' : 'border-rose-400');
+                    const note = document.createElement('div');
+                    note.className = `text-xs font-bold mt-2 ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+                    note.innerText = isCorrect
+                        ? `✓ Chính xác (${item.options[item.correct]})`
+                        : `✗ Chưa đúng — Đáp án đúng: ${item.options[item.correct]}`;
+                    card.appendChild(note);
                 }
             });
 
-            const examScore = Number(((correctCount / EXAM_SAMPLE_QUESTIONS.length) * 10).toFixed(1));
+            document.querySelectorAll('#exam-questions-form input[type="radio"]').forEach(input => {
+                input.disabled = true;
+            });
+            const submitBtn = document.getElementById('exam-submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                submitBtn.innerHTML = `<i class="fa-solid fa-lock mr-1.5"></i> Đã Nộp Bài & Chấm Điểm`;
+            }
+
+            const examScore = Number(((correctCount / questions.length) * maxScore).toFixed(2));
+            const elapsedSec = Math.max(0, examTotalSeconds - examRemainingSeconds);
             const accounts = getSavedAccounts();
             const idx = accounts.findIndex(a => String(a.uid).trim() === String(currentUser.uid).trim());
-            if (idx === -1) return;
+            let nextTotalScore = examScore;
 
-            const prev = normalizeAccountStats(accounts[idx]);
-            const nextExams = prev.examsCount + 1;
-            const nextTotalScore = Number((prev.totalScore + examScore).toFixed(1));
+            if (idx !== -1) {
+                const prev = normalizeAccountStats(accounts[idx]);
+                const nextExams = prev.examsCount + 1;
+                nextTotalScore = Number((prev.totalScore + examScore).toFixed(2));
 
-            accounts[idx] = {
-                ...prev,
-                grade: currentExamMeta.grade || prev.grade,
-                examsCount: nextExams,
-                totalScore: nextTotalScore
-            };
+                accounts[idx] = {
+                    ...prev,
+                    grade: currentExamMeta.grade || prev.grade,
+                    examsCount: nextExams,
+                    totalScore: nextTotalScore
+                };
 
-            currentUser = accounts[idx];
-            saveAccounts(accounts);
-            cancelExamSimulation();
-            showToast(`Nộp bài xong! Bạn đạt ${examScore} điểm • Tổng điểm hiện tại: ${nextTotalScore}`, "success");
+                currentUser = accounts[idx];
+                saveAccounts(accounts);
+            }
+
+            const resultBanner = document.getElementById('exam-result-banner');
+            if (resultBanner) {
+                const modeLabel = isAutoByTimeout ? 'Hết giờ (Tự động nộp)' : 'Nộp bài thành công';
+                resultBanner.classList.remove('hidden');
+                resultBanner.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-black">${modeLabel}:</span> Đúng <span class="font-black">${correctCount}/${questions.length}</span> câu • Điểm bài thi: <span class="font-black text-orange-600 dark:text-orange-400">${examScore}/${maxScore}</span> • Thời gian làm: <span class="font-mono font-bold">${formatExamSeconds(elapsedSec)}</span>
+                        </div>
+                        <div class="text-xs font-extrabold">Tổng điểm BXH: ${nextTotalScore.toFixed(1)}</div>
+                    </div>
+                `;
+                resultBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            showToast(`Đã chấm xong: ${examScore}/${maxScore} điểm (${correctCount}/${questions.length} câu đúng).`, "success");
+        }
+
+        function submitExamSimulation(e) {
+            e.preventDefault();
+            finalizeExamSubmission(false);
         }
 
         function renderLeaderboard() {
@@ -1470,7 +1796,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== KHÓA HỌC (TIN 10, TIN 11, TIN 12) & VÀO HỌC ====================
+        // ==================== KHÓA HỌC & VÀO HỌC ====================
         const TKT_COURSES_DATA = [
             {
                 id: 'tin10',
@@ -1529,7 +1855,6 @@
         function updateCoursesAndStudyUI() {
             const enrolled = getEnrolledCourses(currentUser);
 
-            // 1. Cập nhật nút ở tab Khóa học (3 khóa Tin 10, Tin 11, Tin 12)
             TKT_COURSES_DATA.forEach(course => {
                 const btn = document.getElementById('buy-btn-' + course.id);
                 if (!btn) return;
@@ -1542,7 +1867,6 @@
                 }
             });
 
-            // 2. Render danh sách khóa học ĐÃ ĐĂNG KÝ ở tab Vào học theo đúng nick hiện tại
             const studyGrid = document.getElementById('study-courses-grid');
             if (!studyGrid) return;
 
