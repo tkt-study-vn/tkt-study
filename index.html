@@ -470,6 +470,15 @@
         </div>
 
         <!-- Khung Làm Bài Kiểm Tra Trực Tiếp (Tự động cộng tổng điểm khi nộp bài) -->
+        <!-- Danh sách đề thi tải tự động từ Google Sheets -->
+<div class="max-w-4xl mx-auto my-6 px-4">
+  <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white mb-3">
+    📚 Đề Thi Mới Nhất (Từ Google Sheets)
+  </h3>
+  <div id="sheet-exams-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <p class="text-sm text-slate-500">Đang tải danh sách đề thi...</p>
+  </div>
+</div>
         <div id="active-exam-box" class="hidden max-w-4xl mx-auto my-8 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 border-2 border-orange-500 shadow-xl space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-4">
                 <div>
@@ -2214,14 +2223,15 @@
         }
         // ===== KẾT NỐI KHO ĐỀ THI TỪ GOOGLE SHEETS (TSV) =====
 const SHEET_TSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRHYfSPfY2aQpQrE01L0H2u3963NH3SDAKQLeZNAmmXxXPYD5Rw3wSbqfr1TxmS9D1rvvVI7o5FnSW_/pub?output=tsv";
+window.SHEET_EXAMS = [];
+let currentSheetExam = null;
+let sheetExamTimer = null;
 
 async function loadExamsFromGoogleSheet() {
   try {
-    const res = await fetch(SHEET_TSV_URL + "&t=" + Date.now()); // chống lưu cache cũ
+    const res = await fetch(SHEET_TSV_URL + "&t=" + Date.now());
     const text = await res.text();
     const rows = text.trim().split(/\r?\n/).map(line => line.split("\t"));
-
-    // Bỏ qua dòng 1 (tiêu đề cột: lop, ten_de, thoi_gian, cau_hoi, a, b, c, d, dap_an)
     const dataRows = rows.slice(1);
     const exams = {};
 
@@ -2244,9 +2254,7 @@ async function loadExamsFromGoogleSheet() {
         exams[key] = { lop, ten_de: tenDe, thoi_gian: thoiGian, questions: [] };
       }
 
-      // Tự nhận diện câu Đúng/Sai nếu 4 cột a,b,c,d trống hoặc dapAn là "Đúng"/"Sai"
       const isTrueFalse = (!a && !b && !c && !d) || /^(đúng|sai)$/i.test(dapAn);
-
       exams[key].questions.push({
         type: isTrueFalse ? "tf" : "mcq",
         question: cauHoi,
@@ -2255,15 +2263,116 @@ async function loadExamsFromGoogleSheet() {
       });
     });
 
-    console.log("Đã tải xong kho đề từ Google Sheets:", Object.values(exams));
-    return Object.values(exams);
+    window.SHEET_EXAMS = Object.values(exams);
+    renderSheetExamCards();
+    return window.SHEET_EXAMS;
   } catch (err) {
     console.error("Lỗi tải đề từ Google Sheets:", err);
     return [];
   }
 }
 
-// Tự động chạy kiểm tra khi mở trang
+// Vẽ các thẻ đề thi ra #sheet-exams-container
+function renderSheetExamCards() {
+  const container = document.getElementById("sheet-exams-container");
+  if (!container) return;
+
+  if (!window.SHEET_EXAMS.length) {
+    container.innerHTML = `<p class="text-sm text-slate-500">Chưa có đề thi nào.</p>`;
+    return;
+  }
+
+  container.innerHTML = window.SHEET_EXAMS.map((exam, idx) => `
+    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between gap-4">
+      <div>
+        <span class="text-[11px] font-bold uppercase text-orange-500">Lớp ${exam.lop}</span>
+        <h4 class="font-bold text-slate-900 dark:text-white text-sm mt-0.5">${exam.ten_de}</h4>
+        <p class="text-xs text-slate-500 mt-1">${exam.questions.length} câu | Thời gian: ${exam.thoi_gian} phút</p>
+      </div>
+      <button type="button" onclick="startSheetExam(${idx})" class="px-4 py-2 rounded-xl orange-gradient text-white text-xs font-bold shrink-0 hover:opacity-90">
+        Vào Thi
+      </button>
+    </div>
+  `).join("");
+}
+
+// Mở khung #active-exam-box và đổ câu hỏi vào
+function startSheetExam(index) {
+  const exam = window.SHEET_EXAMS[index];
+  if (!exam) return;
+  currentSheetExam = exam;
+
+  const box = document.getElementById("active-exam-box");
+  const title = document.getElementById("exam-modal-title");
+  const subtitle = document.getElementById("exam-modal-subtitle");
+  const form = document.getElementById("exam-questions-form");
+  const banner = document.getElementById("exam-result-banner");
+
+  if (!box || !form) return;
+
+  banner.classList.add("hidden");
+  title.textContent = exam.ten_de;
+  subtitle.textContent = `Phòng Thi Trực Tuyến • Lớp ${exam.lop} • Thời Gian Quy Định: ${exam.thoi_gian} Phút`;
+
+  const letters = ["A", "B", "C", "D"];
+  form.innerHTML = exam.questions.map((q, i) => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
+      <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.question}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${q.options.map((opt, optIdx) => {
+          const val = q.type === "tf" ? opt : letters[optIdx];
+          return `
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer text-xs sm:text-sm">
+              <input type="radio" name="sheet_q_${i}" value="${val}" class="accent-orange-500">
+              <span>${q.type === "tf" ? opt : `<b>${letters[optIdx]}.</b> ${opt}`}</span>
+            </label>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `).join("") + `
+    <button type="submit" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-sm hover:opacity-90">
+      Nộp Bài & Chấm Điểm
+    </button>
+  `;
+
+  // Gắn sự kiện chấm điểm khi bấm nộp bài
+  form.onsubmit = function(e) {
+    e.preventDefault();
+    let correct = 0;
+    exam.questions.forEach((q, i) => {
+      const checked = form.querySelector(`input[name="sheet_q_${i}"]:checked`);
+      const userAns = checked ? checked.value.trim().toLowerCase() : "";
+      const trueAns = (q.answer || "").trim().toLowerCase();
+      if (userAns && userAns === trueAns) correct++;
+    });
+    const score = ((correct / exam.questions.length) * 10).toFixed(2);
+    banner.textContent = `Bạn trả lời đúng ${correct}/${exam.questions.length} câu — Điểm số: ${score}/10!`;
+    banner.classList.remove("hidden");
+    if (sheetExamTimer) clearInterval(sheetExamTimer);
+    banner.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  // Bắt đầu đếm ngược
+  let remaining = exam.thoi_gian * 60;
+  const timerDisplay = document.getElementById("exam-timer-display");
+  if (sheetExamTimer) clearInterval(sheetExamTimer);
+  sheetExamTimer = setInterval(() => {
+    const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const s = String(remaining % 60).padStart(2, "0");
+    if (timerDisplay) timerDisplay.textContent = `${m}:${s}`;
+    if (remaining <= 0) {
+      clearInterval(sheetExamTimer);
+      form.dispatchEvent(new Event("submit"));
+    }
+    remaining--;
+  }, 1000);
+
+  box.classList.remove("hidden");
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Chạy tự động khi mở trang
 loadExamsFromGoogleSheet();
     </script>
 </body>
