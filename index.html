@@ -2249,7 +2249,10 @@ async function loadExamsFromGoogleSheet() {
 
       if (!lop || !tenDe || !cauHoi) return;
 
-      const key = `${lop}__${tenDe}`;
+      // Chuẩn hóa: bỏ khoảng trắng thừa, đưa về chữ thường để gom chung 1 đề
+const cleanTenDe = tenDe.replace(/\s+/g, " ").trim().toLowerCase();
+const cleanLop = lop.replace(/\s+/g, " ").trim().toLowerCase();
+const key = `${cleanLop}__${cleanTenDe}`;
       if (!exams[key]) {
         exams[key] = { lop, ten_de: tenDe, thoi_gian: thoiGian, questions: [] };
       }
