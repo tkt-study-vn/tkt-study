@@ -1745,7 +1745,51 @@
             }
             showToast("Lưu thông tin thành công!", "success");
         }
-
+ // ==================== KHÓA HỌC & VÀO HỌC ====================
+        const TKT_COURSES_DATA = [
+            {
+                id: 'tin10',
+                classCode: '10',
+                badge: 'Lớp 10',
+                badgeClass: 'bg-orange-500',
+                title: 'Khóa Học Tin Học Lớp 10',
+                studyTitle: 'Tin Học Lớp 10',
+                desc: 'Trọn bộ lý thuyết Kiến thức Máy tính, Thuật toán và Lập trình Python cơ bản theo SGK GDPT 2018.',
+                studyDesc: 'Xem video bài giảng Kiến thức máy tính & Lập trình Python cơ bản.',
+                price: '299.000đ',
+                lessonTitle: 'Tin Học Lớp 10 - Bài 1: Thông tin và Xử lý thông tin',
+                lessonMeta: '45 Bài Giảng',
+                image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=60'
+            },
+            {
+                id: 'tin11',
+                classCode: '11',
+                badge: 'Lớp 11',
+                badgeClass: 'bg-blue-500',
+                title: 'Khóa Học Tin Học Lớp 11',
+                studyTitle: 'Tin Học Lớp 11',
+                desc: 'Hệ thống hóa kiến thức Kiến trúc máy tính, Hệ quản trị CSDL, SQL và Thiết kế web căn bản.',
+                studyDesc: 'Xem video lý thuyết CSDL SQL, Mạng máy tính & Thiết kế web.',
+                price: '349.000đ',
+                lessonTitle: 'Tin Học Lớp 11 - Bài 1: Khái niệm Hệ quản trị CSDL',
+                lessonMeta: '50 Bài Giảng',
+                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60'
+            },
+            {
+                id: 'tin12',
+                classCode: '12',
+                badge: 'Lớp 12',
+                badgeClass: 'bg-purple-600',
+                title: 'Khóa Học Tin Học Lớp 12',
+                studyTitle: 'Tin Học Lớp 12',
+                desc: 'Tổng ôn chuyên sâu chương trình Tin học lớp 12, Mạng máy tính, HTML/CSS & luyện đề THPT QG.',
+                studyDesc: 'Kho video tổng ôn toàn bộ kiến thức Tin học lớp 12 trọng tâm thi QG.',
+                price: '499.000đ',
+                lessonTitle: 'Tin Học Lớp 12 - Bài 1: Chuyên đề Tổng ôn Tin Học 12 & THPT QG',
+                lessonMeta: '80 Bài Giảng',
+                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60'
+            }
+        ];
         (function restoreActiveUser() {
             const savedUid = localStorage.getItem(TKT_ACTIVE_UID_KEY);
             if (savedUid) {
@@ -1796,51 +1840,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== KHÓA HỌC & VÀO HỌC ====================
-        const TKT_COURSES_DATA = [
-            {
-                id: 'tin10',
-                classCode: '10',
-                badge: 'Lớp 10',
-                badgeClass: 'bg-orange-500',
-                title: 'Khóa Học Tin Học Lớp 10',
-                studyTitle: 'Tin Học Lớp 10',
-                desc: 'Trọn bộ lý thuyết Kiến thức Máy tính, Thuật toán và Lập trình Python cơ bản theo SGK GDPT 2018.',
-                studyDesc: 'Xem video bài giảng Kiến thức máy tính & Lập trình Python cơ bản.',
-                price: '299.000đ',
-                lessonTitle: 'Tin Học Lớp 10 - Bài 1: Thông tin và Xử lý thông tin',
-                lessonMeta: '45 Bài Giảng',
-                image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=60'
-            },
-            {
-                id: 'tin11',
-                classCode: '11',
-                badge: 'Lớp 11',
-                badgeClass: 'bg-blue-500',
-                title: 'Khóa Học Tin Học Lớp 11',
-                studyTitle: 'Tin Học Lớp 11',
-                desc: 'Hệ thống hóa kiến thức Kiến trúc máy tính, Hệ quản trị CSDL, SQL và Thiết kế web căn bản.',
-                studyDesc: 'Xem video lý thuyết CSDL SQL, Mạng máy tính & Thiết kế web.',
-                price: '349.000đ',
-                lessonTitle: 'Tin Học Lớp 11 - Bài 1: Khái niệm Hệ quản trị CSDL',
-                lessonMeta: '50 Bài Giảng',
-                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60'
-            },
-            {
-                id: 'tin12',
-                classCode: '12',
-                badge: 'Lớp 12',
-                badgeClass: 'bg-purple-600',
-                title: 'Khóa Học Tin Học Lớp 12',
-                studyTitle: 'Tin Học Lớp 12',
-                desc: 'Tổng ôn chuyên sâu chương trình Tin học lớp 12, Mạng máy tính, HTML/CSS & luyện đề THPT QG.',
-                studyDesc: 'Kho video tổng ôn toàn bộ kiến thức Tin học lớp 12 trọng tâm thi QG.',
-                price: '499.000đ',
-                lessonTitle: 'Tin Học Lớp 12 - Bài 1: Chuyên đề Tổng ôn Tin Học 12 & THPT QG',
-                lessonMeta: '80 Bài Giảng',
-                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60'
-            }
-        ];
+       
 
         updateCoursesAndStudyUI();
 
