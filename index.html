@@ -2382,7 +2382,82 @@ function startSheetExam(index) {
   subtitle.textContent = `Phòng Thi Trực Tuyến • Lớp ${exam.lop} • Thời Gian Quy Định: ${exam.thoi_gian} Phút`;
 
   const letters = ["A", "B", "C", "D"];
-  form.innerHTML = exam.questions.map((q, i) => `
+  form.innerHTML = exam.questions.map((q, i) => {
+    if (q.type === "tf_group") {
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.header}</p>
+          <div class="space-y-2">
+            ${q.items.map((item, subIdx) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm">
+                <div class="pr-2">${item.text}</div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <label class="inline-flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="sheet_q_${i}_${subIdx}" value="Đúng" class="accent-orange-500">
+                    <span>Đúng</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="sheet_q_${i}_${subIdx}" value="Sai" class="accent-orange-500">
+                    <span>Sai</span>
+                  </label>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
+        <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.question}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${q.options.map((opt, optIdx) => {
+            const val = letters[optIdx];
+            return `
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="sheet_q_${i}" value="${val}" class="accent-orange-500">
+                <span><b>${letters[optIdx]}.</b> ${opt}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("") + `
+    <button type="submit" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-sm hover:opacity-90">
+      Nộp Bài & Chấm Điểm
+    </button>
+  `;
+    form.onsubmit = function(e) {
+    e.preventDefault();
+    let correct = 0;
+    let totalItems = 0;
+
+    exam.questions.forEach((q, i) => {
+      if (q.type === "tf_group") {
+        q.items.forEach((item, subIdx) => {
+          totalItems++;
+          const checked = form.querySelector(`input[name="sheet_q_${i}_${subIdx}"]:checked`);
+          const userAns = checked ? checked.value.trim().toLowerCase() : "";
+          const trueAns = (item.answer || "").trim().toLowerCase();
+          if (userAns && userAns === trueAns) correct++;
+        });
+      } else {
+        totalItems++;
+        const checked = form.querySelector(`input[name="sheet_q_${i}"]:checked`);
+        const userAns = checked ? checked.value.trim().toLowerCase() : "";
+        const trueAns = (q.answer || "").trim().toLowerCase();
+        if (userAns && userAns === trueAns) correct++;
+      }
+    });
+
+    const score = totalItems ? ((correct / totalItems) * 10).toFixed(2) : "0.00";
+    banner.textContent = `Bạn trả lời đúng ${correct}/${totalItems} ý/câu — Điểm số: ${score}/10!`;
+    banner.classList.remove("hidden");
+    if (sheetExamTimer) clearInterval(sheetExamTimer);
+    banner.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
     <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
       <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.question}</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
