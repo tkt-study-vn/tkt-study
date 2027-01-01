@@ -521,6 +521,7 @@
                             <i class="fa-solid fa-c text-base"></i> C++ Online
                         </button>
                         <button onclick="switchPlaygroundLang('html')" id="lang-btn-html" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2">
+
                             <i class="fa-brands fa-html5 text-base"></i> HTML/CSS
                         </button>
                     </div>
@@ -2247,82 +2248,18 @@ async function loadExamsFromGoogleSheet() {
       const d = (cols[7] || "").trim();
       const dapAn = (cols[8] || "").trim();
 
-      let currentHeader = "";
-    let currentTfGroup = null;
-
-    const flushTfGroup = (targetExam) => {
-      if (currentTfGroup && currentTfGroup.items.length > 0 && targetExam) {
-        targetExam.questions.push(currentTfGroup);
-      }
-      currentTfGroup = null;
-    };
-
-    dataRows.forEach(cols => {
-      if (cols.length < 4) return;
-      const lop = (cols[0] || "").trim();
-      const tenDe = (cols[1] || "").trim();
-      const thoiGian = parseInt(cols[2]) || 50;
-      const cauHoi = (cols[3] || "").trim();
-      const a = (cols[4] || "").trim();
-      const b = (cols[5] || "").trim();
-      const c = (cols[6] || "").trim();
-      const d = (cols[7] || "").trim();
-      const dapAn = (cols[8] || "").trim();
-
       if (!lop || !tenDe || !cauHoi) return;
 
-      const cleanTenDe = tenDe.replace(/\s+/g, " ").trim().toLowerCase();
-      const cleanLop = lop.replace(/\s+/g, " ").trim().toLowerCase();
-      const key = `${cleanLop}__${cleanTenDe}`;
+      // Chuẩn hóa: bỏ khoảng trắng thừa, đưa về chữ thường để gom chung 1 đề
+const cleanTenDe = tenDe.replace(/\s+/g, " ").trim().toLowerCase();
+const cleanLop = lop.replace(/\s+/g, " ").trim().toLowerCase();
+const key = `${cleanLop}__${cleanTenDe}`;
       if (!exams[key]) {
         exams[key] = { lop, ten_de: tenDe, thoi_gian: thoiGian, questions: [] };
       }
 
-      const isTfRow = (!a && !b && !c && !d) && /^(đúng|sai)$/i.test(dapAn);
-      const isHeaderRow = (!a && !b && !c && !d) && !dapAn;
-
-      // Dòng dẫn đề bài (ví dụ: Câu 1 (Phần II)...)
-      if (isHeaderRow) {
-        flushTfGroup(exams[key]);
-        currentHeader = cauHoi;
-        currentTfGroup = {
-          type: "tf_group",
-          header: currentHeader,
-          items: []
-        };
-        return;
-      }
-
-      // Ý a, b, c, d của phần Đúng/Sai
-      if (isTfRow) {
-        if (!currentTfGroup) {
-          currentTfGroup = {
-            type: "tf_group",
-            header: currentHeader || "Câu hỏi Đúng / Sai",
-            items: []
-          };
-        }
-        currentTfGroup.items.push({
-          text: cauHoi,
-          answer: dapAn
-        });
-        return;
-      }
-
-      // Câu trắc nghiệm bình thường (A, B, C, D)
-      flushTfGroup(exams[key]);
-      currentHeader = "";
+      const isTrueFalse = (!a && !b && !c && !d) || /^(đúng|sai)$/i.test(dapAn);
       exams[key].questions.push({
-        type: "mcq",
-        question: cauHoi,
-        options: [a, b, c, d],
-        answer: dapAn
-      });
-    });
-
-    // Đẩy cụm Đúng/Sai cuối cùng nếu có
-    const lastExamKey = Object.keys(exams).pop();
-    if (lastExamKey) flushTfGroup(exams[lastExamKey]);
         type: isTrueFalse ? "tf" : "mcq",
         question: cauHoi,
         options: isTrueFalse ? ["Đúng", "Sai"] : [a, b, c, d],
@@ -2377,96 +2314,31 @@ function startSheetExam(index) {
 
   if (!box || !form) return;
 
-  if (banner) banner.classList.add("hidden");
-  if (title) title.textContent = exam.ten_de;
-  if (subtitle) {
-    subtitle.textContent = `Phòng Thi Trực Tuyến • Lớp ${exam.lop} • Thời Gian Quy Định: ${exam.thoi_gian} Phút`;
-  }
+  banner.classList.add("hidden");
+  title.textContent = exam.ten_de;
+  subtitle.textContent = `Phòng Thi Trực Tuyến • Lớp ${exam.lop} • Thời Gian Quy Định: ${exam.thoi_gian} Phút`;
 
   const letters = ["A", "B", "C", "D"];
-  form.innerHTML = exam.questions.map((q, i) => {
-    if (q.type === "tf_group") {
-      return `
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.header}</p>
-          <div class="space-y-2">
-            ${q.items.map((item, subIdx) => `
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm">
-                <div class="pr-2">${item.text}</div>
-                <div class="flex items-center gap-3 shrink-0">
-                  <label class="inline-flex items-center gap-1 cursor-pointer">
-                    <input type="radio" name="sheet_q_${i}_${subIdx}" value="Đúng" class="accent-orange-500">
-                    <span>Đúng</span>
-                  </label>
-                  <label class="inline-flex items-center gap-1 cursor-pointer">
-                    <input type="radio" name="sheet_q_${i}_${subIdx}" value="Sai" class="accent-orange-500">
-                    <span>Sai</span>
-                  </label>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
-        <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.question}</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          ${q.options.map((opt, optIdx) => {
-            const val = letters[optIdx];
-            return `
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer text-xs sm:text-sm">
-                <input type="radio" name="sheet_q_${i}" value="${val}" class="accent-orange-500">
-                <span><b>${letters[optIdx]}.</b> ${opt}</span>
-              </label>
-            `;
-          }).join("")}
-        </div>
+  form.innerHTML = exam.questions.map((q, i) => `
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 space-y-3">
+      <p class="text-sm font-semibold text-slate-900 dark:text-white">Câu ${i + 1}: ${q.question}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${q.options.map((opt, optIdx) => {
+          const val = q.type === "tf" ? opt : letters[optIdx];
+          return `
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer text-xs sm:text-sm">
+              <input type="radio" name="sheet_q_${i}" value="${val}" class="accent-orange-500">
+              <span>${q.type === "tf" ? opt : `<b>${letters[optIdx]}.</b> ${opt}`}</span>
+            </label>
+          `;
+        }).join("")}
       </div>
-    `;
-  }).join("") + `
+    </div>
+  `).join("") + `
     <button type="submit" class="w-full py-3 rounded-2xl orange-gradient text-white font-bold text-sm hover:opacity-90">
       Nộp Bài & Chấm Điểm
     </button>
   `;
-
-  form.onsubmit = function(e) {
-    e.preventDefault();
-    let correct = 0;
-    let totalItems = 0;
-
-    exam.questions.forEach((q, i) => {
-      if (q.type === "tf_group") {
-        q.items.forEach((item, subIdx) => {
-          totalItems++;
-          const checked = form.querySelector(`input[name="sheet_q_${i}_${subIdx}"]:checked`);
-          const userAns = checked ? checked.value.trim().toLowerCase() : "";
-          const trueAns = (item.answer || "").trim().toLowerCase();
-          if (userAns && userAns === trueAns) correct++;
-        });
-      } else {
-        totalItems++;
-        const checked = form.querySelector(`input[name="sheet_q_${i}"]:checked`);
-        const userAns = checked ? checked.value.trim().toLowerCase() : "";
-        const trueAns = (q.answer || "").trim().toLowerCase();
-        if (userAns && userAns === trueAns) correct++;
-      }
-    });
-
-    const score = totalItems ? ((correct / totalItems) * 10).toFixed(2) : "0.00";
-    if (banner) {
-      banner.textContent = `Bạn trả lời đúng ${correct}/${totalItems} ý/câu — Điểm số: ${score}/10!`;
-      banner.classList.remove("hidden");
-      banner.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-    if (sheetExamTimer) clearInterval(sheetExamTimer);
-  };
-
-  box.classList.remove("hidden");
-  box.scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
   // Gắn sự kiện chấm điểm khi bấm nộp bài
   form.onsubmit = function(e) {
@@ -2510,3 +2382,4 @@ loadExamsFromGoogleSheet();
 </body>
 
 </html>
+
