@@ -2247,18 +2247,82 @@ async function loadExamsFromGoogleSheet() {
       const d = (cols[7] || "").trim();
       const dapAn = (cols[8] || "").trim();
 
+      let currentHeader = "";
+    let currentTfGroup = null;
+
+    const flushTfGroup = (targetExam) => {
+      if (currentTfGroup && currentTfGroup.items.length > 0 && targetExam) {
+        targetExam.questions.push(currentTfGroup);
+      }
+      currentTfGroup = null;
+    };
+
+    dataRows.forEach(cols => {
+      if (cols.length < 4) return;
+      const lop = (cols[0] || "").trim();
+      const tenDe = (cols[1] || "").trim();
+      const thoiGian = parseInt(cols[2]) || 50;
+      const cauHoi = (cols[3] || "").trim();
+      const a = (cols[4] || "").trim();
+      const b = (cols[5] || "").trim();
+      const c = (cols[6] || "").trim();
+      const d = (cols[7] || "").trim();
+      const dapAn = (cols[8] || "").trim();
+
       if (!lop || !tenDe || !cauHoi) return;
 
-      // Chuẩn hóa: bỏ khoảng trắng thừa, đưa về chữ thường để gom chung 1 đề
-const cleanTenDe = tenDe.replace(/\s+/g, " ").trim().toLowerCase();
-const cleanLop = lop.replace(/\s+/g, " ").trim().toLowerCase();
-const key = `${cleanLop}__${cleanTenDe}`;
+      const cleanTenDe = tenDe.replace(/\s+/g, " ").trim().toLowerCase();
+      const cleanLop = lop.replace(/\s+/g, " ").trim().toLowerCase();
+      const key = `${cleanLop}__${cleanTenDe}`;
       if (!exams[key]) {
         exams[key] = { lop, ten_de: tenDe, thoi_gian: thoiGian, questions: [] };
       }
 
-      const isTrueFalse = (!a && !b && !c && !d) || /^(đúng|sai)$/i.test(dapAn);
+      const isTfRow = (!a && !b && !c && !d) && /^(đúng|sai)$/i.test(dapAn);
+      const isHeaderRow = (!a && !b && !c && !d) && !dapAn;
+
+      // Dòng dẫn đề bài (ví dụ: Câu 1 (Phần II)...)
+      if (isHeaderRow) {
+        flushTfGroup(exams[key]);
+        currentHeader = cauHoi;
+        currentTfGroup = {
+          type: "tf_group",
+          header: currentHeader,
+          items: []
+        };
+        return;
+      }
+
+      // Ý a, b, c, d của phần Đúng/Sai
+      if (isTfRow) {
+        if (!currentTfGroup) {
+          currentTfGroup = {
+            type: "tf_group",
+            header: currentHeader || "Câu hỏi Đúng / Sai",
+            items: []
+          };
+        }
+        currentTfGroup.items.push({
+          text: cauHoi,
+          answer: dapAn
+        });
+        return;
+      }
+
+      // Câu trắc nghiệm bình thường (A, B, C, D)
+      flushTfGroup(exams[key]);
+      currentHeader = "";
       exams[key].questions.push({
+        type: "mcq",
+        question: cauHoi,
+        options: [a, b, c, d],
+        answer: dapAn
+      });
+    });
+
+    // Đẩy cụm Đúng/Sai cuối cùng nếu có
+    const lastExamKey = Object.keys(exams).pop();
+    if (lastExamKey) flushTfGroup(exams[lastExamKey]);
         type: isTrueFalse ? "tf" : "mcq",
         question: cauHoi,
         options: isTrueFalse ? ["Đúng", "Sai"] : [a, b, c, d],
